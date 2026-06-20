@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFC107;
+  --color-secondary: #0F0F0F;
+  --color-accent: #FFC107;
+  --color-background: #000000;
+  --color-muted: #A0A0A0;
+  
+  --spacing-nav-height: 160px;
+  --spacing-hero-gap: 40px;
+}
+
+@media (max-width: 768px) {
+  @theme {
+    --spacing-nav-height: 120px;
+    --spacing-hero-gap: 20px;
+  }
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 100% 51%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 62.7%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 45 100% 51%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 45 100% 51%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased overflow-x-hidden;
+    font-family: var(--font-poppins);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply uppercase tracking-[0.2em] font-bold leading-[1.1];
+    font-family: var(--font-bebas);
+  }
+
+  section {
+    scroll-margin-top: var(--spacing-nav-height);
+  }
+
+  /* Premium Typography Scale */
+  .ux-label {
+    font-family: var(--font-bebas);
+    text-transform: uppercase;
+    font-size: 1.25rem; /* 20px */
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  @media (min-width: 768px) {
+    .ux-label {
+      font-size: 1.5rem; /* 24px */
+      letter-spacing: 0.25em;
+    }
+  }
+
+  .ux-headline {
+    font-family: var(--font-bebas);
+    font-weight: 700;
+    line-height: 0.9;
+    text-transform: uppercase;
+    word-spacing: 0.1em;
+  }
+
+  .ux-body {
+    font-family: var(--font-poppins);
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.125rem; /* 18px */
+  }
+
+  @media (min-width: 1024px) {
+    .ux-body {
+      font-size: 1.25rem; /* 20px */
+    }
+  }
+
+  .cinematic-text {
+    letter-spacing: 0.15em;
+    text-shadow: 0 0 20px rgba(255, 184, 0, 0.2);
+  }
+}
+
+/* Luxury Container System */
+.container-lux {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 1440px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (min-width: 768px) {
+  .container-lux {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-lux {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.5s ease;
+}
+
+.glass-card:hover {
+  @apply bg-white/[0.08] border-primary/30 shadow-[0_0_50px_rgba(255,193,7,0.1)];
+}
+
+.gold-gradient-text {
+  @apply bg-gradient-to-br from-primary via-[#FFE082] to-primary bg-clip-text text-transparent;
+}
+
+.lux-button {
+  @apply relative px-10 py-5 bg-primary text-black font-bold uppercase tracking-[0.3em] overflow-hidden transition-all duration-500 hover:tracking-[0.5em] active:scale-95;
+}
+
+.parallax-bg {
+  transform: translateZ(-10px) scale(2);
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite ease-in-out;
+}
