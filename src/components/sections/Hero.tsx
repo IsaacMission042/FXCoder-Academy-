@@ -51,7 +51,7 @@ export const Hero = () => {
                   delay: 1 + (i * 0.2), 
                   ease: [0.16, 1, 0.3, 1] 
                 }}
-                className={`text-6xl md:text-8xl lg:text-[10rem] xl:text-[12rem] font-bold font-bebas leading-[0.8] tracking-[-0.02em] ${
+                className={`text-5xl md:text-8xl lg:text-[10rem] xl:text-[12rem] font-bold font-bebas leading-[0.8] tracking-[-0.02em] ${
                   i === 2 ? "gold-gradient-text" : "text-white"
                 }`}
               >

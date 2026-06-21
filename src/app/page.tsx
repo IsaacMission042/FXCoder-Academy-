@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <main className="relative bg-black min-h-screen text-white">
       {/* Decorative Background Elements */}
-      <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
+      <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
         <div className="absolute top-[20%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full" />
         <div className="absolute bottom-[20%] right-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full" />
       </div>
@@ -32,12 +32,12 @@ export default function Home() {
         </section>
 
         {/* SECTION 3: WHY CHOOSE US */}
-        <section id="why" className="py-60 bg-black border-y border-white/5 relative overflow-hidden">
+        <section id="why" className="py-24 md:py-60 bg-black border-y border-white/5 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--primary)_0%,_transparent_20%)] opacity-10" />
           <div className="container-lux">
             <div className="text-center mb-32 space-y-6">
               <span className="ux-label">The Advantage</span>
-              <h2 className="ux-headline text-6xl md:text-8xl">WHY FXCODER?</h2>
+              <h2 className="ux-headline text-4xl md:text-8xl">WHY FXCODER?</h2>
             </div>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
@@ -89,12 +89,12 @@ export default function Home() {
         </section>
 
         {/* Community Section */}
-        <section id="community" className="py-60 relative overflow-hidden bg-black">
+        <section id="community" className="py-24 md:py-60 relative overflow-hidden bg-black">
           <div className="container-lux grid lg:grid-cols-2 gap-20 items-center">
             <div className="space-y-12">
               <div className="space-y-6">
                 <span className="ux-label">The Network</span>
-                <h2 className="ux-headline text-6xl md:text-8xl">JOIN THE <br /><span className="gold-gradient-text">INNER CIRCLE</span></h2>
+                <h2 className="ux-headline text-4xl md:text-8xl">JOIN THE <br /><span className="gold-gradient-text">INNER CIRCLE</span></h2>
               </div>
               <p className="ux-body">
                 Connect with hundreds of like-minded creators. Share projects, get instant feedback, and participate in exclusive live workshop sessions.
@@ -129,21 +129,21 @@ export default function Home() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-60 relative overflow-hidden text-center bg-primary">
+        <section className="py-24 md:py-60 relative overflow-hidden text-center bg-primary">
            <div className="absolute inset-0 z-0">
               <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80')] bg-cover bg-center grayscale mix-blend-overlay opacity-30" />
            </div>
            <div className="relative z-10 space-y-12 container mx-auto px-6">
-              <h2 className="text-7xl md:text-[10rem] font-bold font-bebas leading-[0.8] text-black">READY TO <br />BUILD?</h2>
+              <h2 className="text-5xl md:text-[10rem] font-bold font-bebas leading-[0.8] text-black">READY TO <br />BUILD?</h2>
               <p className="max-w-2xl mx-auto text-xl md:text-3xl font-bebas text-black/60 tracking-widest">
                 YOUR FUTURE IN THE DIGITAL ECONOMY STARTS NOW.
               </p>
-              <Button size="xl" className="lux-button bg-black text-white hover:bg-black/90 px-20">JOIN FXCODER ACADEMY</Button>
+              <Button size="xl" className="lux-button bg-black text-white hover:bg-black/90 px-10 md:px-20">JOIN FXCODER ACADEMY</Button>
            </div>
         </section>
         
         {/* Footer */}
-        <footer className="py-32 bg-black border-t border-white/5 text-white">
+        <footer className="py-16 md:py-32 bg-black border-t border-white/5 text-white">
           <div className="container-lux">
             <div className="flex flex-col md:flex-row justify-between items-center gap-12 mb-12">
               <span className="text-3xl font-bold font-bebas tracking-tighter">

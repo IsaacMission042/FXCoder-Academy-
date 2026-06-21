@@ -21,12 +21,12 @@ const testimonials = [
 
 export const Testimonials = () => {
   return (
-    <section className="py-60 relative overflow-hidden bg-black">
+    <section className="py-24 md:py-60 relative overflow-hidden bg-black">
       <div className="container-lux">
-        <div className="grid lg:grid-cols-2 gap-32 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 md:gap-32 items-center">
           <div className="space-y-12">
             <span className="ux-label">Success Stories</span>
-            <h2 className="ux-headline text-6xl md:text-9xl">VOICES OF<br /><span className="gold-gradient-text">TRIUMPH</span></h2>
+            <h2 className="ux-headline text-5xl md:text-9xl">VOICES OF<br /><span className="gold-gradient-text">TRIUMPH</span></h2>
             <div className="relative aspect-video glass-card overflow-hidden">
                <img 
                 src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200" 
@@ -45,22 +45,22 @@ export const Testimonials = () => {
             {testimonials.map((t, index) => (
               <motion.div
                 key={t.author}
-                initial={{ opacity: 0, x: 100 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: index * 0.2 }}
                 viewport={{ once: true }}
-                className="glass-card p-12 space-y-10 group"
+                className="glass-card p-8 md:p-12 space-y-10 group"
               >
                 <div className="flex items-center gap-6">
-                   <img src={t.image} className="w-20 h-20 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt={t.author} />
+                   <img src={t.image} className="w-20 h-20 rounded-2xl object-cover grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700" alt={t.author} />
                    <div>
                       <h4 className="text-3xl font-bold font-bebas text-primary tracking-wider">{t.author}</h4>
                       <p className="text-[10px] uppercase tracking-widest text-muted">{t.role}</p>
                    </div>
                 </div>
 
-                <p className="text-2xl font-light italic leading-relaxed text-white/90 relative">
-                  <span className="absolute -top-10 -left-6 text-7xl text-primary/10 font-serif">“</span>
+                <p className="text-xl md:text-2xl font-light italic leading-relaxed text-white/90 relative ml-4 md:ml-0">
+                  <span className="absolute -top-6 -left-4 md:-top-10 md:-left-6 text-5xl md:text-7xl text-primary/10 font-serif">“</span>
                   {t.quote}
                 </p>
 

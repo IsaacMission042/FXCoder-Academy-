@@ -23,7 +23,7 @@ const programs: Program[] = [
     desc: "React, Next.js, and Modern Deployment.",
     outcome: "Build professional web applications.",
     color: "from-blue-500/20 to-cyan-500/20",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800",
+    image: "https://images.unsplash.com/phnomoto-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800",
     mockup: "Laptop Dashboard",
   },
   {
@@ -66,37 +66,37 @@ const programs: Program[] = [
 
 export const Courses = () => {
   return (
-    <section className="py-60 relative bg-black">
+    <section className="py-24 md:py-60 relative bg-black overflow-hidden">
       <div className="container-lux">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
           viewport={{ once: true }}
-          className="text-center mb-32 space-y-6"
+          className="text-center mb-16 md:mb-32 space-y-6"
         >
           <span className="ux-label">The Programs</span>
-          <h2 className="ux-headline text-6xl md:text-8xl">
+          <h2 className="ux-headline text-4xl md:text-8xl">
             MASTER THE <br />
             <span className="gold-gradient-text">DIGITAL FRONTIER</span>
           </h2>
         </motion.div>
 
-        <div className="space-y-48">
+        <div className="space-y-24 md:space-y-48">
           {programs.map((program, index) => (
             <motion.div
               key={program.title}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true, margin: "-100px" }}
-              className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-24 items-center`}
+              viewport={{ once: true, margin: "-50px" }}
+              className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 md:gap-24 items-center`}
             >
               <div className="flex-1 space-y-12">
                 <div className="space-y-6">
                   <div className="flex items-center gap-6">
                     <div className="p-4 bg-primary/10 text-primary rounded-2xl">{program.icon}</div>
-                    <h3 className="ux-headline text-5xl md:text-7xl">{program.title}</h3>
+                    <h3 className="ux-headline text-4xl md:text-7xl">{program.title}</h3>
                   </div>
                   <p className="ux-body">
                     {program.desc}
@@ -121,7 +121,7 @@ export const Courses = () => {
                     <img 
                       src={program.image} 
                       alt={program.title} 
-                      className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 scale-100 group-hover:scale-110"
+                      className="w-full h-full object-cover grayscale-0 opacity-100 scale-100 md:grayscale md:opacity-40 md:group-hover:grayscale-0 md:group-hover:opacity-100 md:group-hover:scale-110 transition-all duration-1000"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                     

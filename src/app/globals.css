@@ -55,6 +55,14 @@
     color: var(--foreground);
     @apply antialiased overflow-x-hidden;
     font-family: var(--font-poppins);
+    width: 100%;
+    max-width: 100vw;
+  }
+  html {
+    @apply scroll-smooth;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply uppercase tracking-[0.2em] font-bold leading-[1.1];

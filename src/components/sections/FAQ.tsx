@@ -27,11 +27,11 @@ const faqs = [
 
 export const FAQ = () => {
   return (
-    <section className="py-60 bg-black text-white">
+    <section className="py-24 md:py-60 bg-black text-white">
       <div className="container-lux max-w-4xl">
-        <div className="text-center mb-24 space-y-6">
+        <div className="text-center mb-16 md:mb-24 space-y-6">
           <span className="ux-label">Information Hub</span>
-          <h2 className="ux-headline text-6xl md:text-8xl">GOT QUESTIONS?</h2>
+          <h2 className="ux-headline text-4xl md:text-8xl">GOT QUESTIONS?</h2>
         </div>
 
         <div className="space-y-6">

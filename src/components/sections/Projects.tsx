@@ -43,12 +43,12 @@ const projects = [
 
 export const Projects = () => {
   return (
-    <section className="py-60 bg-black overflow-hidden">
+    <section className="py-24 md:py-60 bg-black overflow-hidden">
       <div className="container-lux">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-40 gap-12">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-20 md:mb-40 gap-12">
           <div className="space-y-6">
             <span className="ux-label">Hall of Fame</span>
-            <h2 className="ux-headline text-6xl md:text-9xl">STUDENT<br /><span className="gold-gradient-text">LEGACY</span></h2>
+            <h2 className="ux-headline text-5xl md:text-9xl">STUDENT<br /><span className="gold-gradient-text">LEGACY</span></h2>
           </div>
           <p className="ux-body max-w-md border-l border-primary/20 pl-8">
             Experience the caliber of work produced by our elite graduates. These aren't just projects; they are market-ready solutions.
@@ -70,7 +70,7 @@ export const Projects = () => {
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover grayscale opacity-30 transition-all duration-1000 group-hover:grayscale-0 group-hover:opacity-60 group-hover:scale-105"
+                  className="w-full h-full object-cover grayscale-0 opacity-60 md:grayscale md:opacity-30 transition-all duration-1000 md:group-hover:grayscale-0 md:group-hover:opacity-60 md:group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
               </div>
@@ -89,7 +89,7 @@ export const Projects = () => {
                 <div className="space-y-8 transform transition-all duration-700 group-hover:translate-y-[-20px]">
                   <div className="space-y-3">
                     <p className="text-primary font-bebas tracking-[0.3em] text-sm">{project.category}</p>
-                    <h3 className="text-5xl md:text-6xl font-bold font-bebas leading-[1.1]">{project.title}</h3>
+                    <h3 className="text-4xl md:text-6xl font-bold font-bebas leading-[1.1]">{project.title}</h3>
                   </div>
                   
                   <div className="flex flex-wrap gap-3">
