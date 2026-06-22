@@ -23,10 +23,10 @@ export const Button = ({
   };
 
   const sizes = {
-    sm: "px-4 py-2 text-xs",
-    md: "px-6 py-3 text-sm",
-    lg: "px-8 py-4 text-base",
-    xl: "px-12 py-6 text-xl",
+    sm: "px-4 py-3 text-xs min-h-[44px]", // Enhanced mobile touch target
+    md: "px-6 py-3 text-sm min-h-[44px]", // Enhanced mobile touch target
+    lg: "px-8 py-4 text-base min-h-[48px]", // Larger touch target for primary actions
+    xl: "px-12 py-6 text-xl min-h-[52px]", // Even larger for key CTAs
   };
 
   return (
@@ -34,7 +34,9 @@ export const Button = ({
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       className={cn(
-        "font-bold uppercase tracking-widest transition-all duration-300",
+        "font-bold uppercase tracking-widest transition-all duration-300 mobile-text-wrap",
+        "focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-black",
+        "active:transition-none", // Faster response for mobile taps
         variants[variant],
         sizes[size],
         className

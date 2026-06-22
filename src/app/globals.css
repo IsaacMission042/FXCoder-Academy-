@@ -11,6 +11,28 @@
   --spacing-hero-gap: 40px;
 }
 
+/* Mobile breakpoints for enhanced responsiveness */
+@media (max-width: 320px) {
+  @theme {
+    --spacing-nav-height: 100px;
+    --spacing-hero-gap: 16px;
+  }
+}
+
+@media (max-width: 375px) {
+  @theme {
+    --spacing-nav-height: 110px;
+    --spacing-hero-gap: 18px;
+  }
+}
+
+@media (max-width: 414px) {
+  @theme {
+    --spacing-nav-height: 115px;
+    --spacing-hero-gap: 20px;
+  }
+}
+
 @media (max-width: 768px) {
   @theme {
     --spacing-nav-height: 120px;
@@ -53,94 +75,312 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    @apply antialiased overflow-x-hidden;
+    @apply antialiased;
     font-family: var(--font-poppins);
+    /* Enhanced mobile containment - Critical for Requirements 6.1 */
     width: 100%;
     max-width: 100vw;
+    overflow-x: hidden;
+    position: relative;
+    /* Prevent zoom on input focus in iOS Safari */
+    -webkit-text-size-adjust: 100%;
+    /* Smooth scrolling behavior */
+    scroll-behavior: smooth;
+    /* Enhanced touch scroll performance */
+    -webkit-overflow-scrolling: touch;
+    /* Prevent elastic scrolling on iOS that can cause horizontal movement */
+    overscroll-behavior-x: none;
   }
   html {
     @apply scroll-smooth;
+    /* Critical mobile overflow prevention - Requirement 6.1 */
     overflow-x: hidden;
     width: 100%;
     max-width: 100vw;
+    position: relative;
+    /* Enhanced iOS Safari compatibility */
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    /* Prevent elastic bounce that can reveal white space */
+    overscroll-behavior: contain;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply uppercase tracking-[0.2em] font-bold leading-[1.1];
     font-family: var(--font-bebas);
+    /* Prevent text overflow on small screens */
+    word-wrap: break-word;
+    hyphens: auto;
   }
 
   section {
     scroll-margin-top: var(--spacing-nav-height);
+    /* Ensure sections don't cause horizontal overflow */
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
   }
 
-  /* Premium Typography Scale */
+  /* Enhanced touch targets for mobile - Requirement 6.5 */
+  button, 
+  a[role="button"], 
+  input[type="button"], 
+  input[type="submit"], 
+  [role="button"],
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    /* Ensure adequate spacing around touch targets */
+    margin: 2px;
+    /* Enhanced touch feedback */
+    -webkit-tap-highlight-color: rgba(255, 193, 7, 0.2);
+    /* Prevent double-tap zoom on iOS */
+    touch-action: manipulation;
+  }
+
+  /* Special handling for small touch targets on mobile */
+  @media (max-width: 768px) {
+    button, 
+    a[role="button"], 
+    input[type="button"], 
+    input[type="submit"], 
+    [role="button"] {
+      min-height: 48px; /* Larger on mobile for easier tapping */
+      min-width: 48px;
+      margin: 4px; /* More spacing on mobile */
+    }
+    
+    /* Ensure interactive elements have proper spacing */
+    .lux-button {
+      padding: 14px 20px;
+    }
+  }
+
+  /* Prevent horizontal scroll caused by animations and wide content */
+  * {
+    box-sizing: border-box;
+    /* Ensure no element exceeds viewport width */
+    max-width: 100%;
+  }
+  
+  *:before,
+  *:after {
+    box-sizing: border-box;
+  }
+
+  /* Enhanced mobile overflow prevention */
+  img, 
+  video, 
+  canvas, 
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Prevent text overflow that could cause horizontal scroll */
+  pre, 
+  code {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+  }
+
+  /* Ensure tables are responsive */
+  table {
+    width: 100%;
+    table-layout: auto;
+    word-wrap: break-word;
+  }
+
+  /* Premium Typography Scale - Enhanced Mobile Optimization for Task 8.2 */
   .ux-label {
     font-family: var(--font-bebas);
     text-transform: uppercase;
-    font-size: 1.25rem; /* 20px */
-    letter-spacing: 0.2em;
+    /* Fluid typography with minimum readable sizes - Requirement 6.2 */
+    font-size: clamp(0.875rem, 3vw, 1rem); /* Minimum 14px for mobile readability */
+    letter-spacing: clamp(0.1em, 0.5vw, 0.15em); /* Reduced for mobile readability */
     color: var(--primary);
     display: block;
-    margin-bottom: 1rem;
+    margin-bottom: clamp(0.5rem, 2vw, 0.75rem); /* Consistent spacing - Requirement 6.3 */
     font-weight: 500;
+    /* Enhanced mobile line height for better readability */
+    line-height: clamp(1.2, 2vw, 1.3);
+    /* Prevent text overflow on mobile - Requirement 6.2 */
+    word-wrap: break-word;
+    hyphens: auto;
+  }
+
+  @media (min-width: 375px) {
+    .ux-label {
+      font-size: clamp(1rem, 3vw, 1.125rem); /* 16-18px */
+      letter-spacing: clamp(0.15em, 0.5vw, 0.18em);
+      margin-bottom: clamp(0.625rem, 2vw, 0.875rem);
+    }
   }
 
   @media (min-width: 768px) {
     .ux-label {
-      font-size: 1.5rem; /* 24px */
-      letter-spacing: 0.25em;
+      font-size: clamp(1.125rem, 3vw, 1.5rem); /* 18-24px */
+      letter-spacing: clamp(0.18em, 0.5vw, 0.25em);
+      margin-bottom: clamp(0.75rem, 2vw, 1rem);
     }
   }
 
   .ux-headline {
     font-family: var(--font-bebas);
     font-weight: 700;
-    line-height: 0.9;
+    line-height: clamp(0.9, 2vw, 0.95); /* Enhanced mobile readability - Requirement 6.2 */
     text-transform: uppercase;
-    word-spacing: 0.1em;
+    word-spacing: clamp(0.02em, 1vw, 0.05em); /* Reduced for mobile */
+    /* Prevent text overflow on mobile - Requirement 6.2 */
+    word-wrap: break-word;
+    hyphens: auto;
+    /* Enhanced fluid typography with strict minimum readable sizes */
+    font-size: clamp(1.5rem, 4vw + 0.5rem, 3rem); /* Minimum 24px, maximum 48px on mobile */
+    /* Consistent element heights - Requirement 6.3 */
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  /* Enhanced responsive headline sizes with visual hierarchy preservation */
+  @media (min-width: 375px) {
+    .ux-headline {
+      font-size: clamp(1.75rem, 4.5vw + 0.5rem, 3.5rem); /* 28px-56px */
+      line-height: clamp(0.92, 2vw, 0.98);
+      margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
+    }
+  }
+
+  @media (min-width: 414px) {
+    .ux-headline {
+      font-size: clamp(2rem, 5vw + 0.5rem, 4rem); /* 32px-64px */
+      line-height: clamp(0.95, 2vw, 1);
+      margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .ux-headline {
+      font-size: clamp(2.5rem, 6vw + 1rem, 6rem); /* 40px-96px */
+      line-height: clamp(0.92, 2vw, 0.95);
+      word-spacing: clamp(0.05em, 1vw, 0.1em);
+      margin-bottom: clamp(2rem, 4vw, 2.5rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .ux-headline {
+      font-size: clamp(3rem, 7vw + 1rem, 8rem); /* 48px-128px */
+      word-spacing: clamp(0.08em, 1vw, 0.15em);
+      margin-bottom: clamp(2.5rem, 4vw, 3rem);
+    }
   }
 
   .ux-body {
     font-family: var(--font-poppins);
     font-weight: 300;
-    line-height: 1.8;
+    line-height: clamp(1.5, 3vw, 1.6); /* Enhanced mobile reading - Requirement 6.2 */
     color: rgba(255, 255, 255, 0.6);
-    font-size: 1.125rem; /* 18px */
+    /* Minimum readable font size - Requirement 6.2 */
+    font-size: clamp(0.875rem, 2.5vw, 1rem); /* Minimum 14px for mobile readability */
+    /* Mobile reading optimizations - Requirement 6.2 */
+    word-spacing: clamp(0.02em, 0.5vw, 0.05em);
+    hyphens: auto;
+    /* Consistent element spacing - Requirement 6.3 */
+    margin-bottom: clamp(1rem, 2vw, 1.25rem);
+    /* Enhanced text wrapping for mobile */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 375px) {
+    .ux-body {
+      font-size: clamp(0.9375rem, 2.5vw, 1.0625rem); /* 15px-17px */
+      line-height: clamp(1.55, 3vw, 1.65);
+      margin-bottom: clamp(1.125rem, 2vw, 1.375rem);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .ux-body {
+      font-size: clamp(1rem, 2.5vw, 1.125rem); /* 16px-18px */
+      line-height: clamp(1.6, 3vw, 1.7);
+      margin-bottom: clamp(1.25rem, 2vw, 1.5rem);
+    }
   }
 
   @media (min-width: 1024px) {
     .ux-body {
-      font-size: 1.25rem; /* 20px */
+      font-size: clamp(1.125rem, 2.5vw, 1.25rem); /* 18px-20px */
+      line-height: clamp(1.7, 3vw, 1.8);
+      margin-bottom: clamp(1.5rem, 2vw, 1.75rem);
     }
   }
 
   .cinematic-text {
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em; /* Reduced for mobile */
     text-shadow: 0 0 20px rgba(255, 184, 0, 0.2);
+  }
+
+  @media (min-width: 768px) {
+    .cinematic-text {
+      letter-spacing: 0.15em;
+    }
   }
 }
 
-/* Luxury Container System */
+/* Enhanced Luxury Container System with Mobile-First Approach - Requirement 6.1 & 6.3 */
 .container-lux {
   width: 100%;
   margin-left: auto;
   margin-right: auto;
   max-width: 1440px;
-  padding-left: 2rem;
-  padding-right: 2rem;
+  /* Enhanced mobile-optimized padding with consistent spacing - Requirement 6.3 */
+  padding-left: clamp(1rem, 4vw, 1.5rem); /* 16px-24px for better mobile spacing */
+  padding-right: clamp(1rem, 4vw, 1.5rem);
+  /* Critical: Prevent horizontal overflow */
+  overflow-x: hidden;
+  box-sizing: border-box;
+  position: relative;
+  /* Ensure content containment */
+  contain: layout;
+  /* Consistent vertical spacing - Requirement 6.3 */
+  padding-top: clamp(0.5rem, 2vw, 1rem);
+  padding-bottom: clamp(0.5rem, 2vw, 1rem);
+}
+
+@media (min-width: 375px) {
+  .container-lux {
+    padding-left: clamp(1.25rem, 4vw, 1.75rem); /* 20px-28px */
+    padding-right: clamp(1.25rem, 4vw, 1.75rem);
+    padding-top: clamp(0.625rem, 2vw, 1.125rem);
+    padding-bottom: clamp(0.625rem, 2vw, 1.125rem);
+  }
+}
+
+@media (min-width: 414px) {
+  .container-lux {
+    padding-left: clamp(1.5rem, 4vw, 2rem); /* 24px-32px */
+    padding-right: clamp(1.5rem, 4vw, 2rem);
+    padding-top: clamp(0.75rem, 2vw, 1.25rem);
+    padding-bottom: clamp(0.75rem, 2vw, 1.25rem);
+  }
 }
 
 @media (min-width: 768px) {
   .container-lux {
-    padding-left: 4rem;
-    padding-right: 4rem;
+    padding-left: clamp(2rem, 5vw, 4rem); /* 32px-64px */
+    padding-right: clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(1rem, 3vw, 1.5rem);
+    padding-bottom: clamp(1rem, 3vw, 1.5rem);
   }
 }
 
 @media (min-width: 1280px) {
   .container-lux {
-    padding-left: 6rem;
-    padding-right: 6rem;
+    padding-left: clamp(4rem, 6vw, 6rem); /* 64px-96px */
+    padding-right: clamp(4rem, 6vw, 6rem);
+    padding-top: clamp(1.5rem, 3vw, 2rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2rem);
   }
 }
 
@@ -160,7 +400,55 @@
 }
 
 .lux-button {
-  @apply relative px-10 py-5 bg-primary text-black font-bold uppercase tracking-[0.3em] overflow-hidden transition-all duration-500 hover:tracking-[0.5em] active:scale-95;
+  @apply relative font-bold uppercase transition-all duration-500 active:scale-95;
+  /* Enhanced mobile touch targets with consistent heights - Requirements 6.3 & 6.5 */
+  min-height: clamp(44px, 10vw, 48px); /* Consistent button height on mobile */
+  min-width: clamp(44px, 10vw, 48px);
+  /* Enhanced mobile typography and spacing - Requirement 6.2 */
+  padding: clamp(12px, 3vw, 14px) clamp(20px, 5vw, 24px); /* Consistent mobile padding */
+  font-size: clamp(0.75rem, 2vw, 0.875rem); /* Readable button text - Requirement 6.2 */
+  letter-spacing: clamp(0.08em, 1vw, 0.12em); /* Reduced for mobile readability */
+  line-height: clamp(1.2, 2vw, 1.4); /* Consistent line height - Requirement 6.3 */
+  overflow: hidden;
+  /* Enhanced touch feedback */
+  -webkit-tap-highlight-color: rgba(255, 193, 7, 0.2);
+  user-select: none;
+  touch-action: manipulation;
+  /* Prevent layout shift on transform */
+  transform-origin: center;
+  /* Consistent spacing around buttons - Requirement 6.3 */
+  margin: clamp(4px, 1vw, 6px);
+}
+
+@media (min-width: 375px) {
+  .lux-button {
+    min-height: clamp(46px, 10vw, 50px);
+    min-width: clamp(46px, 10vw, 50px);
+    padding: clamp(14px, 3vw, 16px) clamp(24px, 5vw, 28px);
+    font-size: clamp(0.8125rem, 2vw, 0.9375rem);
+    letter-spacing: clamp(0.1em, 1vw, 0.15em);
+  }
+}
+
+@media (min-width: 768px) {
+  .lux-button {
+    min-height: clamp(44px, 8vw, 48px); /* Can be smaller on desktop */
+    min-width: clamp(44px, 8vw, 48px);
+    padding: clamp(16px, 4vw, 20px) clamp(32px, 6vw, 40px);
+    font-size: clamp(0.875rem, 2vw, 1rem);
+    letter-spacing: clamp(0.15em, 1vw, 0.2em);
+    margin: clamp(3px, 1vw, 4px);
+  }
+}
+
+.lux-button:hover {
+  letter-spacing: 0.2em;
+}
+
+@media (min-width: 768px) {
+  .lux-button:hover {
+    letter-spacing: 0.4em;
+  }
 }
 
 .parallax-bg {
@@ -174,4 +462,302 @@
 
 .animate-pulse-slow {
   animation: pulse-slow 8s infinite ease-in-out;
+}
+
+/* Mobile-specific utility classes for preventing overflow and ensuring responsive behavior */
+
+/* Critical viewport containment - Requirement 6.1 */
+.viewport-safe {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Prevent text overflow and ensure proper wrapping */
+.mobile-text-wrap {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  -moz-hyphens: auto;
+  /* Prevent very long words from causing horizontal overflow */
+  word-break: break-word;
+}
+
+/* Safe area padding for devices with notches */
+.mobile-safe-padding {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Prevent horizontal scroll on mobile - Enhanced */
+.mobile-contained {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  /* Ensure child elements don't exceed container */
+  contain: layout;
+}
+
+/* Strict container for problem areas */
+.mobile-strict-container {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  position: relative;
+  /* Prevent any child from causing overflow */
+  contain: layout style;
+}
+
+/* Mobile-optimized grid layouts */
+.mobile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  width: 100%;
+  /* Prevent grid items from overflowing */
+  overflow: hidden;
+}
+
+@media (min-width: 375px) {
+  .mobile-grid {
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 414px) {
+  .mobile-grid {
+    gap: 1.375rem;
+    /* Still single column for better mobile experience */
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-grid {
+    gap: 1.5rem;
+    /* Allow two columns on larger mobile screens */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+/* Enhanced mobile grid for project showcases */
+.mobile-grid-projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 375px) {
+  .mobile-grid-projects {
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 414px) {
+  .mobile-grid-projects {
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-grid-projects {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* Three column layout only for desktop */
+@media (min-width: 1024px) {
+  .mobile-grid-projects {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
+/* Mobile-optimized flexbox layouts */
+.mobile-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  /* Prevent flex children from overflowing */
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .mobile-flex {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+/* Enhanced touch target spacing - Requirement 6.5 */
+.mobile-touch-spacing > * + * {
+  margin-top: 12px; /* Increased for better touch accessibility */
+}
+
+@media (min-width: 375px) {
+  .mobile-touch-spacing > * + * {
+    margin-top: 14px;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-touch-spacing > * + * {
+    margin-top: 16px;
+  }
+}
+
+/* Enhanced mobile interaction zones */
+.mobile-interaction-zone {
+  position: relative;
+  /* Ensure adequate touch target size */
+  min-height: 44px;
+  min-width: 44px;
+  /* Add invisible padding for easier tapping */
+  padding: 8px;
+  margin: 4px;
+  /* Improve touch responsiveness */
+  -webkit-tap-highlight-color: rgba(255, 193, 7, 0.2);
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  .mobile-interaction-zone {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 10px;
+    margin: 6px;
+  }
+}
+
+/* Mobile modal positioning - Enhanced */
+.mobile-modal-container {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  /* Ensure modal doesn't exceed viewport */
+  max-height: 100vh;
+  max-width: 100vw;
+  overflow: auto;
+  /* Prevent background scroll */
+  overscroll-behavior: contain;
+  /* Enhanced touch scrolling */
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: min(95vw, 1024px); /* Slightly more breathing room */
+  max-height: min(95vh, 800px);
+  overflow: hidden;
+  border-radius: 1.5rem;
+  /* Prevent content from causing horizontal scroll */
+  box-sizing: border-box;
+  /* Contain any problematic content */
+  contain: layout;
+}
+
+@media (min-width: 768px) {
+  .mobile-modal-content {
+    max-width: min(90vw, 1024px);
+    max-height: min(90vh, 800px);
+  }
+}
+
+/* Critical breakpoint classes for viewport testing */
+.mobile-320 { max-width: 320px; }
+.mobile-375 { max-width: 375px; }
+.mobile-414 { max-width: 414px; }
+.mobile-768 { max-width: 768px; }
+
+/* Responsive image and media handling */
+.mobile-media {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+  /* Prevent images from causing overflow */
+  box-sizing: border-box;
+}
+
+/* Enhanced responsive text scaling */
+.mobile-text-responsive {
+  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+  line-height: clamp(1.4, 2.8vw, 1.6);
+}
+
+/* Enhanced responsive spacing system with consistent element heights - Requirement 6.3 */
+.mobile-spacing-xs { 
+  padding: clamp(0.5rem, 1.5vw, 1rem); 
+  /* Consistent minimum height for elements */
+  min-height: clamp(2rem, 4vw, 3rem);
+}
+
+.mobile-spacing-sm { 
+  padding: clamp(1rem, 2.5vw, 1.5rem); 
+  min-height: clamp(3rem, 5vw, 4rem);
+}
+
+.mobile-spacing-md { 
+  padding: clamp(1.5rem, 3.5vw, 2rem); 
+  min-height: clamp(4rem, 6vw, 5rem);
+}
+
+.mobile-spacing-lg { 
+  padding: clamp(2rem, 4.5vw, 3rem); 
+  min-height: clamp(5rem, 7vw, 6rem);
+}
+
+.mobile-spacing-xl { 
+  padding: clamp(3rem, 5.5vw, 4rem); 
+  min-height: clamp(6rem, 8vw, 8rem);
+}
+
+/* Enhanced consistent vertical spacing between sections - Requirement 6.3 */
+.mobile-section-spacing {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* Enhanced consistent spacing for content blocks - Requirement 6.3 */
+.mobile-content-spacing {
+  margin-top: clamp(1rem, 3vw, 2rem);
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+/* Enhanced consistent spacing for text elements - Requirement 6.2 */
+.mobile-text-spacing {
+  margin-bottom: clamp(0.5rem, 2vw, 1rem);
+  line-height: clamp(1.4, 2.5vw, 1.6); /* Consistent readable line spacing */
+}
+
+/* Enhanced element height consistency utilities - Requirement 6.3 */
+.mobile-card-height {
+  min-height: clamp(200px, 25vw, 300px);
+  height: auto;
+}
+
+.mobile-button-height {
+  min-height: clamp(44px, 8vw, 48px);
+  height: auto;
+}
+
+.mobile-input-height {
+  min-height: clamp(40px, 7vw, 44px);
+  height: auto;
 }

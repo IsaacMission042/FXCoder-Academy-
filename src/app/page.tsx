@@ -6,6 +6,7 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Courses } from "@/components/sections/Courses";
 import { Projects } from "@/components/sections/Projects";
+import { FounderSection } from "@/components/sections/FounderSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
 import { Button } from "@/components/ui/Button";
@@ -85,6 +86,10 @@ export default function Home() {
         
         <section id="projects">
           <Projects />
+        </section>
+
+        <section id="founder">
+          <FounderSection />
         </section>
 
         <section id="testimonials">

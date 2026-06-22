@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
-
-const WHATSAPP_COMMUNITY = "https://chat.whatsapp.com/IoMfQNMdCB2IpDCETuGtVA";
+import { handleCommunityRedirect } from "@/lib/ctaHandlers";
+import { WHATSAPP_COMMUNITY } from "@/data/ctas";
 
 export const Hero = () => {
   const handleExplorePrograms = () => {
@@ -14,15 +14,15 @@ export const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-[calc(var(--spacing-nav-height)+var(--spacing-hero-gap))]">
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-[calc(var(--spacing-nav-height)+var(--spacing-hero-gap))] viewport-safe">
       {/* Cinematic Video Background */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 mobile-contained">
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-60 grayscale scale-110"
+          className="w-full h-full object-cover opacity-60 grayscale scale-110 mobile-media"
         >
           <source 
             src="https://cdn.pixabay.com/video/2021/04/12/70860-536965449_large.mp4" 
@@ -33,12 +33,12 @@ export const Hero = () => {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_black_100%)] opacity-70" />
       </div>
 
-      <div className="container-lux relative z-10 text-center flex-grow flex flex-col justify-center">
+      <div className="container-lux relative z-10 text-center flex-grow flex flex-col justify-center mobile-contained">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-8 md:space-y-12"
+          className="space-y-8 md:space-y-12 mobile-spacing-md"
         >
           <motion.div
             initial={{ opacity: 0, letterSpacing: "1em" }}
@@ -49,7 +49,7 @@ export const Hero = () => {
             FXCODER ACADEMY
           </motion.div>
           
-          <div className="space-y-1 md:space-y-2">
+          <div className="space-y-1 md:space-y-2 mobile-text-wrap">
             {["LEARN.", "BUILD.", "EARN."].map((text, i) => (
               <motion.h1
                 key={text}
@@ -60,7 +60,7 @@ export const Hero = () => {
                   delay: 1 + (i * 0.2), 
                   ease: [0.16, 1, 0.3, 1] 
                 }}
-                className={`text-5xl md:text-8xl lg:text-[10rem] xl:text-[12rem] font-bold font-bebas leading-[0.8] tracking-[-0.02em] ${
+                className={`text-4xl sm:text-6xl md:text-8xl lg:text-[8rem] xl:text-[10rem] font-bold font-bebas leading-[0.8] tracking-[-0.02em] mobile-text-responsive ${
                   i === 2 ? "gold-gradient-text" : "text-white"
                 }`}
               >
@@ -73,7 +73,7 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 2 }}
-            className="max-w-3xl mx-auto text-muted text-lg md:text-2xl font-light tracking-[0.1em] opacity-80"
+            className="max-w-3xl mx-auto text-muted text-base sm:text-lg md:text-2xl font-light tracking-[0.1em] opacity-80 mobile-text-wrap"
           >
             Digital Skills That Create Opportunities.
           </motion.p>
@@ -82,15 +82,22 @@ export const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 2.2 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-6"
+            className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-8 pt-6 mobile-touch-spacing"
           >
-            <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">
-              <Button size="xl" className="lux-button">Get Started</Button>
-            </a>
+            <Button 
+              size="xl" 
+              className="lux-button w-full sm:w-auto mobile-interaction-zone"
+              onClick={() => handleCommunityRedirect(WHATSAPP_COMMUNITY, 'fxcoderacademy@gmail.com', {
+                ctaId: 'hero-get-started',
+                component: 'HeroSection'
+              })}
+            >
+              Get Started
+            </Button>
             <Button 
               variant="outline" 
               size="xl" 
-              className="border-white/20 hover:border-primary"
+              className="border-white/20 hover:border-primary w-full sm:w-auto mobile-interaction-zone"
               onClick={handleExplorePrograms}
             >
               Explore Programs

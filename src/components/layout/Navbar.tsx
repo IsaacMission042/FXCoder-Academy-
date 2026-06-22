@@ -5,8 +5,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-
-const WHATSAPP_COMMUNITY = "https://chat.whatsapp.com/IoMfQNMdCB2IpDCETuGtVA";
+import { handleCommunityRedirect } from "@/lib/ctaHandlers";
+import { WHATSAPP_COMMUNITY } from "@/data/ctas";
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -44,19 +44,19 @@ export const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 viewport-safe ${
         isScrolled ? "py-4 bg-black/80 backdrop-blur-md border-b border-white/10" : "py-8 bg-transparent"
       }`}
     >
-      <div className="container-lux flex h-24 items-center justify-between">
-        <Link href="/" className="text-3xl font-bold font-bebas tracking-tighter hover:text-primary transition-colors">
-          <span className="text-2xl font-bold font-bebas tracking-tighter text-white">
+      <div className="container-lux flex h-24 items-center justify-between mobile-contained">
+        <Link href="/" className="text-3xl font-bold font-bebas tracking-tighter hover:text-primary transition-colors mobile-interaction-zone">
+          <span className="text-2xl font-bold font-bebas tracking-tighter text-white mobile-text-wrap">
             FXCODER<span className="text-primary italic">ACADEMY</span>
           </span>
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center space-x-10">
+        <div className="hidden lg:flex items-center space-x-10 mobile-touch-spacing">
           {navLinks.map((link) => (
             <a
               key={link.name}
@@ -64,19 +64,19 @@ export const Navbar = () => {
               onClick={(e) => handleNavClick(e, link)}
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noopener noreferrer" : undefined}
-              className="text-sm uppercase tracking-widest font-medium hover:text-primary transition-colors"
+              className="text-sm uppercase tracking-widest font-medium hover:text-primary transition-colors mobile-interaction-zone"
             >
               {link.name}
             </a>
           ))}
-          <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">
+          <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer" className="mobile-interaction-zone">
             <Button variant="outline" size="sm">Get Started</Button>
           </a>
         </div>
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-white"
+          className="lg:hidden text-white mobile-interaction-zone"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X size={32} /> : <Menu size={32} />}
@@ -90,7 +90,7 @@ export const Navbar = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-black border-t border-white/10 p-6 flex flex-col space-y-6 lg:hidden"
+            className="absolute top-full left-0 right-0 bg-black border-t border-white/10 p-6 flex flex-col space-y-6 lg:hidden mobile-contained mobile-touch-spacing"
           >
             {navLinks.map((link) => (
               <a
@@ -99,12 +99,12 @@ export const Navbar = () => {
                 onClick={(e) => handleNavClick(e, link)}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
-                className="text-xl uppercase tracking-widest font-bebas text-white hover:text-primary"
+                className="text-xl uppercase tracking-widest font-bebas text-white hover:text-primary mobile-interaction-zone mobile-text-wrap"
               >
                 {link.name}
               </a>
             ))}
-            <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">
+            <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer" className="mobile-interaction-zone">
               <Button className="w-full">Get Started</Button>
             </a>
           </motion.div>
