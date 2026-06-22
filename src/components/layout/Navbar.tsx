@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
+const WHATSAPP_COMMUNITY = "https://chat.whatsapp.com/IoMfQNMdCB2IpDCETuGtVA";
+
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -19,14 +21,26 @@ export const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Courses", href: "/courses" },
-    { name: "Projects", href: "/projects" },
-    { name: "Community", href: "/community" },
-    { name: "Blog", href: "/blog" },
-    { name: "Contact", href: "/contact" },
+    { name: "Home", href: "#home" },
+    { name: "Programs", href: "#courses" },
+    { name: "Projects", href: "#projects" },
+    { name: "Testimonials", href: "#testimonials" },
+    { name: "FAQ", href: "#faq" },
+    { name: "Join Community", href: WHATSAPP_COMMUNITY, external: true },
   ];
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link: { href: string; external?: boolean }) => {
+    if (link.external) return; // Let external links open naturally
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    const target = document.querySelector(link.href);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    } else {
+      // If not on homepage, navigate to homepage with hash
+      window.location.href = "/" + link.href;
+    }
+  };
 
   return (
     <nav
@@ -44,15 +58,20 @@ export const Navbar = () => {
         {/* Desktop Menu */}
         <div className="hidden lg:flex items-center space-x-10">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.name}
               href={link.href}
+              onClick={(e) => handleNavClick(e, link)}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noopener noreferrer" : undefined}
               className="text-sm uppercase tracking-widest font-medium hover:text-primary transition-colors"
             >
               {link.name}
-            </Link>
+            </a>
           ))}
-          <Button variant="outline" size="sm">Get Started</Button>
+          <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">
+            <Button variant="outline" size="sm">Get Started</Button>
+          </a>
         </div>
 
         {/* Mobile Toggle */}
@@ -74,16 +93,20 @@ export const Navbar = () => {
             className="absolute top-full left-0 right-0 bg-black border-t border-white/10 p-6 flex flex-col space-y-6 lg:hidden"
           >
             {navLinks.map((link) => (
-              <Link
+              <a
                 key={link.name}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link)}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
                 className="text-xl uppercase tracking-widest font-bebas text-white hover:text-primary"
-                onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.name}
-              </Link>
+              </a>
             ))}
-            <Button className="w-full">Get Started</Button>
+            <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">
+              <Button className="w-full">Get Started</Button>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

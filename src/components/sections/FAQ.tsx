@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     question: "Will I get support?",
-    answer: "Absolutely. You'll have access to 1-on-1 mentorship, peer review groups, and our 24/7 active community on WhatsApp and Discord.",
+    answer: "Absolutely. You'll have access to 1-on-1 mentorship, peer review groups, and our 24/7 active WhatsApp Community with hundreds of builders.",
   },
   {
     question: "What tools do I need?",
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     question: "How do I join?",
-    answer: "Simply click the 'Secure Your Spot' button, choose your program, and complete the enrollment. You'll get instant access to the academy.",
+    answer: "Browse our programs, find the one that fits your goals, and click 'Enroll Now' on the course card. You'll be connected with our team on WhatsApp to complete your enrollment and get started.",
   },
 ];
 

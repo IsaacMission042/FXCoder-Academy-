@@ -10,6 +10,9 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
 import { Button } from "@/components/ui/Button";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { ArrowUpRight } from "lucide-react";
+
+const WHATSAPP_COMMUNITY = "https://chat.whatsapp.com/IoMfQNMdCB2IpDCETuGtVA";
 
 export default function Home() {
   return (
@@ -112,6 +115,12 @@ export default function Home() {
                   </div>
                 ))}
               </div>
+              <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="lux-button flex items-center gap-3 mt-4">
+                  Join Community
+                  <ArrowUpRight className="w-5 h-5" />
+                </Button>
+              </a>
             </div>
             <div className="relative aspect-square glass-card rounded-full flex items-center justify-center p-20 animate-pulse-slow">
               <div className="text-center space-y-4">
@@ -138,7 +147,9 @@ export default function Home() {
               <p className="max-w-2xl mx-auto text-xl md:text-3xl font-bebas text-black/60 tracking-widest">
                 YOUR FUTURE IN THE DIGITAL ECONOMY STARTS NOW.
               </p>
-              <Button size="xl" className="lux-button bg-black text-white hover:bg-black/90 px-10 md:px-20">JOIN FXCODER ACADEMY</Button>
+              <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">
+                <Button size="xl" className="lux-button bg-black text-white hover:bg-black/90 px-10 md:px-20">JOIN FXCODER ACADEMY</Button>
+              </a>
            </div>
         </section>
         
@@ -149,11 +160,12 @@ export default function Home() {
               <span className="text-3xl font-bold font-bebas tracking-tighter">
                 FXCODER<span className="text-primary italic">ACADEMY</span>
               </span>
-              <div className="flex space-x-12 text-[10px] uppercase tracking-[0.4em] text-muted">
-                <a href="/courses" className="hover:text-primary transition-colors">Courses</a>
-                <a href="/projects" className="hover:text-primary transition-colors">Projects</a>
-                <a href="/about" className="hover:text-primary transition-colors">About</a>
-                <a href="/contact" className="hover:text-primary transition-colors">Contact</a>
+              <div className="flex flex-wrap justify-center space-x-8 md:space-x-12 text-[10px] uppercase tracking-[0.4em] text-muted">
+                <a href="#courses" className="hover:text-primary transition-colors">Programs</a>
+                <a href="#projects" className="hover:text-primary transition-colors">Projects</a>
+                <a href="#testimonials" className="hover:text-primary transition-colors">Testimonials</a>
+                <a href="#faq" className="hover:text-primary transition-colors">FAQ</a>
+                <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">Community</a>
               </div>
             </div>
             <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">

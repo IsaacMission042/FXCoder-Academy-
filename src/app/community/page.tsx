@@ -195,7 +195,7 @@ export default function CommunityPage() {
             viewport={{ once: true }}
           >
             <a
-              href="https://chat.whatsapp.com/KVLJEb6LlJW31ckGJ3DwGZ"
+              href="https://chat.whatsapp.com/IoMfQNMdCB2IpDCETuGtVA"
               target="_blank"
               rel="noopener noreferrer"
             >

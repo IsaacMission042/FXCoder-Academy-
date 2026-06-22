@@ -3,7 +3,16 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 
+const WHATSAPP_COMMUNITY = "https://chat.whatsapp.com/IoMfQNMdCB2IpDCETuGtVA";
+
 export const Hero = () => {
+  const handleExplorePrograms = () => {
+    const target = document.querySelector("#courses");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-[calc(var(--spacing-nav-height)+var(--spacing-hero-gap))]">
       {/* Cinematic Video Background */}
@@ -75,8 +84,17 @@ export const Hero = () => {
             transition={{ duration: 1, delay: 2.2 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-8 pt-6"
           >
-            <Button size="xl" className="lux-button">Start Your Journey</Button>
-            <Button variant="outline" size="xl" className="border-white/20 hover:border-primary">Explore Programs</Button>
+            <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">
+              <Button size="xl" className="lux-button">Get Started</Button>
+            </a>
+            <Button 
+              variant="outline" 
+              size="xl" 
+              className="border-white/20 hover:border-primary"
+              onClick={handleExplorePrograms}
+            >
+              Explore Programs
+            </Button>
           </motion.div>
         </motion.div>
       </div>

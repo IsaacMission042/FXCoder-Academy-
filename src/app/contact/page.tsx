@@ -66,8 +66,8 @@ export default function ContactPage() {
               {
                 icon: <MapPin className="w-7 h-7" />,
                 title: "Community",
-                info: "WhatsApp Group",
-                action: "https://chat.whatsapp.com/KVLJEb6LlJW31ckGJ3DwGZ",
+                info: "WhatsApp Community",
+                action: "https://chat.whatsapp.com/IoMfQNMdCB2IpDCETuGtVA",
                 cta: "Join Now",
               },
             ].map((item, i) => (
