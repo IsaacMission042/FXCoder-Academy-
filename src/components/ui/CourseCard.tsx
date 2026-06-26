@@ -7,8 +7,17 @@ import { Course } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { LearnMoreModal } from "@/components/ui/LearnMoreModal";
 import { InformationalCTA, CommunityoCTA } from "@/components/ui/CTAButton";
-import { formatPrice, getDifficultyColor, getTrainingTypeColor, calculateValueProposition, getSkillsByCategory } from "@/lib/utils";
-import { handleCommunityRedirect, handleInformationalCTA } from "@/lib/ctaHandlers";
+import {
+  formatPrice,
+  getDifficultyColor,
+  getTrainingTypeColor,
+  calculateValueProposition,
+  getSkillsByCategory,
+} from "@/lib/utils";
+import {
+  handleCommunityRedirect,
+  handleInformationalCTA,
+} from "@/lib/ctaHandlers";
 import { WHATSAPP_COMMUNITY } from "@/data/ctas";
 
 interface CourseCardProps {
@@ -19,7 +28,7 @@ interface CourseCardProps {
 export const CourseCard = ({ course, index }: CourseCardProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  
+
   const pricing = formatPrice(course.pricing);
   const valueProps = calculateValueProposition(course);
   const skillsByCategory = getSkillsByCategory(course.skills);
@@ -28,25 +37,25 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
   // Get course icon based on category
   const getCourseIcon = () => {
     switch (course.category) {
-      case 'development':
-        return '💻';
-      case 'design':
-        return '🎨';
-      case 'marketing':
-        return '📈';
-      case 'trading':
-        return '💰';
-      case 'content-creation':
-        return '🎬';
+      case "development":
+        return "💻";
+      case "design":
+        return "🎨";
+      case "marketing":
+        return "📈";
+      case "trading":
+        return "💰";
+      case "content-creation":
+        return "🎬";
       default:
-        return '⚡';
+        return "⚡";
     }
   };
 
   const handleEnrollNow = () => {
-    handleCommunityRedirect(WHATSAPP_COMMUNITY, 'fxcoderacademy@gmail.com', {
+    handleCommunityRedirect(WHATSAPP_COMMUNITY, "fxcoderacademy@gmail.com", {
       ctaId: `course-enroll-${course.id}`,
-      component: 'CourseCard'
+      component: "CourseCard",
     });
   };
 
@@ -66,8 +75,9 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
         className="glass-card rounded-[2rem] p-4 sm:p-6 md:p-12 border border-white/5 relative overflow-hidden group flex flex-col lg:flex-row gap-6 lg:gap-16 items-stretch mobile-contained viewport-safe mobile-strict-container"
       >
         {/* Content Column */}
-        <div className={`flex-1 flex flex-col justify-between space-y-4 md:space-y-6 order-2 ${isEven ? 'lg:order-1' : 'lg:order-2'} mobile-contained`}>
-          
+        <div
+          className={`flex-1 min-w-0 flex flex-col justify-between space-y-4 md:space-y-6 order-2 ${isEven ? "lg:order-1" : "lg:order-2"} mobile-contained`}
+        >
           {/* Header: Course Meta Information */}
           <div className="space-y-3 md:space-y-4">
             {/* Course Tags */}
@@ -75,10 +85,14 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
               <span className="text-[9px] tracking-[0.2em] font-bold text-primary uppercase border border-primary/20 bg-primary/5 px-2.5 py-1 rounded-full mobile-interaction-zone">
                 {course.duration.displayText}
               </span>
-              <span className={`text-[9px] tracking-[0.2em] font-bold uppercase border px-2.5 py-1 rounded-full mobile-interaction-zone ${getDifficultyColor(course.difficulty)}`}>
+              <span
+                className={`text-[9px] tracking-[0.2em] font-bold uppercase border px-2.5 py-1 rounded-full mobile-interaction-zone ${getDifficultyColor(course.difficulty)}`}
+              >
                 {course.difficulty}
               </span>
-              <span className={`text-[9px] tracking-[0.2em] font-bold uppercase border px-2.5 py-1 rounded-full mobile-interaction-zone ${getTrainingTypeColor(course.trainingType)}`}>
+              <span
+                className={`text-[9px] tracking-[0.2em] font-bold uppercase border px-2.5 py-1 rounded-full mobile-interaction-zone ${getTrainingTypeColor(course.trainingType)}`}
+              >
                 {course.trainingType}
               </span>
               {course.pricing.isLaunchActive && (
@@ -107,13 +121,20 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <Target className="w-4 h-4 text-primary" />
-                <p className="text-[9px] uppercase tracking-[0.25em] text-primary font-bold">Key Skills</p>
+                <p className="text-[9px] uppercase tracking-[0.25em] text-primary font-bold">
+                  Key Skills
+                </p>
               </div>
               <div className="grid grid-cols-1 gap-x-4 gap-y-2.5 mobile-touch-spacing">
                 {course.skills.slice(0, 6).map((skill) => (
-                  <div key={skill.name} className="flex items-center gap-2 text-white/80 mobile-interaction-zone">
+                  <div
+                    key={skill.name}
+                    className="flex items-center gap-2 text-white/80 mobile-interaction-zone"
+                  >
                     <Check className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <span className="font-poppins text-xs font-light tracking-wide mobile-text-wrap">{skill.name}</span>
+                    <span className="font-poppins text-xs font-light tracking-wide mobile-text-wrap">
+                      {skill.name}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -128,13 +149,20 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <Users className="w-4 h-4 text-primary" />
-                <p className="text-[9px] uppercase tracking-[0.25em] text-primary font-bold">Projects You'll Build</p>
+                <p className="text-[9px] uppercase tracking-[0.25em] text-primary font-bold">
+                  Projects You'll Build
+                </p>
               </div>
               <div className="grid grid-cols-1 gap-x-4 gap-y-2.5 mobile-touch-spacing">
                 {course.projects.slice(0, 4).map((project) => (
-                  <div key={project.title} className="flex items-center gap-2 text-white/70 mobile-interaction-zone">
+                  <div
+                    key={project.title}
+                    className="flex items-center gap-2 text-white/70 mobile-interaction-zone"
+                  >
                     <span className="w-1.5 h-1.5 rounded-full bg-primary/60 shrink-0" />
-                    <span className="font-poppins text-xs font-light tracking-wide mobile-text-wrap">{project.title}</span>
+                    <span className="font-poppins text-xs font-light tracking-wide mobile-text-wrap">
+                      {project.title}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -145,12 +173,19 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
           <div className="space-y-6 pt-4 border-t border-white/5">
             <div className="p-5 glass-card border-primary/25 w-full relative overflow-hidden group/promise rounded-xl">
               <div className="absolute inset-0 bg-primary/5 translate-x-[-100%] group-hover/promise:translate-x-0 transition-transform duration-700" />
-              <p className="relative z-10 text-[9px] uppercase tracking-[0.5em] text-primary italic font-bold">The Promise</p>
-              {course.outcomes.filter(outcome => outcome.priority === 'primary').map((outcome, idx) => (
-                <p key={idx} className="relative z-10 text-sm md:text-base font-medium leading-snug mt-1 text-white/95">
-                  {outcome.description}
-                </p>
-              ))}
+              <p className="relative z-10 text-[9px] uppercase tracking-[0.5em] text-primary italic font-bold">
+                The Promise
+              </p>
+              {course.outcomes
+                .filter((outcome) => outcome.priority === "primary")
+                .map((outcome, idx) => (
+                  <p
+                    key={idx}
+                    className="relative z-10 text-sm md:text-base font-medium leading-snug mt-1 text-white/95"
+                  >
+                    {outcome.description}
+                  </p>
+                ))}
             </div>
 
             {/* Pricing and CTAs */}
@@ -159,7 +194,9 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
               <div className="flex items-center gap-4">
                 <div className="flex-shrink-0">
                   <p className="text-[9px] uppercase tracking-[0.3em] text-white/40 font-bold">
-                    {course.pricing.isLaunchActive ? course.pricing.launchLabel : 'Program Fee'}
+                    {course.pricing.isLaunchActive
+                      ? course.pricing.launchLabel
+                      : "Program Fee"}
                   </p>
                   <div className="flex items-baseline gap-3 mt-1">
                     <p className="text-3xl md:text-4xl font-bebas font-bold gold-gradient-text tracking-wide">
@@ -189,7 +226,7 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
                   onShowInfo={handleLearnMore}
                   className="flex-1 sm:flex-initial mobile-interaction-zone"
                 />
-                
+
                 {/* Community CTA */}
                 <CommunityoCTA
                   text="Enroll Now"
@@ -206,35 +243,38 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
         </div>
 
         {/* Visual Column - Course Illustration */}
-        <div className={`flex-1 relative group w-full lg:w-[45%] shrink-0 flex items-center justify-center order-1 ${isEven ? 'lg:order-2' : 'lg:order-1'} mobile-contained`}>
-          
+        <div
+          className={`flex-1 relative group w-full lg:w-[45%] shrink-0 flex items-center justify-center order-1 ${isEven ? "lg:order-2" : "lg:order-1"} mobile-contained`}
+        >
           {/* Animated Background */}
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-primary/5 blur-[60px] md:blur-[80px] lg:blur-[120px] opacity-20 group-hover:opacity-40 transition-all duration-1000 scale-105 pointer-events-none" />
-          
+
           {/* Course Preview */}
           <div className="relative w-full glass-card overflow-hidden rounded-[1.5rem] md:rounded-[2rem] aspect-[16/10] transform transition-all duration-1000 group-hover:scale-[1.02] group-hover:rotate-1 flex items-center justify-center bg-gradient-to-br from-black to-gray-900 mobile-media">
-            
             {/* Course Icon Large */}
             <div className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl opacity-20 group-hover:opacity-40 transition-all duration-1000 group-hover:scale-110">
               {getCourseIcon()}
             </div>
-            
+
             {/* Overlay Content */}
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-            
+
             {/* Bottom Info */}
             <div className="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6 flex justify-between items-end mobile-contained">
-               <div className="space-y-2">
-                  <span className="bg-primary px-3 md:px-4 py-1.5 md:py-2 text-black text-[8px] md:text-[9px] uppercase tracking-[0.3em] md:tracking-[0.4em] font-bold shadow-2xl mobile-text-wrap">
-                     {course.category.replace('-', ' ')}
-                  </span>
-                  <p className="text-white/60 text-xs mobile-text-wrap">
-                    {course.duration.totalHours} Hours • {course.projects.length} Projects
-                  </p>
-               </div>
-               <div className="w-8 h-8 md:w-10 md:h-10 border border-white/20 rounded-full flex items-center justify-center backdrop-blur-xl group-hover:border-primary transition-colors shrink-0 mobile-interaction-zone">
-                  <span className="text-white group-hover:text-primary transition-colors text-sm">→</span>
-               </div>
+              <div className="space-y-2">
+                <span className="bg-primary px-3 md:px-4 py-1.5 md:py-2 text-black text-[8px] md:text-[9px] uppercase tracking-[0.3em] md:tracking-[0.4em] font-bold shadow-2xl mobile-text-wrap">
+                  {course.category.replace("-", " ")}
+                </span>
+                <p className="text-white/60 text-xs mobile-text-wrap">
+                  {course.duration.totalHours} Hours • {course.projects.length}{" "}
+                  Projects
+                </p>
+              </div>
+              <div className="w-8 h-8 md:w-10 md:h-10 border border-white/20 rounded-full flex items-center justify-center backdrop-blur-xl group-hover:border-primary transition-colors shrink-0 mobile-interaction-zone">
+                <span className="text-white group-hover:text-primary transition-colors text-sm">
+                  →
+                </span>
+              </div>
             </div>
           </div>
 
@@ -244,7 +284,7 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
       </motion.div>
 
       {/* Learn More Modal */}
-      <LearnMoreModal 
+      <LearnMoreModal
         course={course}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

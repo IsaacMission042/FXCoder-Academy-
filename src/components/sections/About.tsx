@@ -29,8 +29,9 @@ export const About = () => {
             </div>
 
             <p className="ux-body tracking-wide">
-              FXCoder Academy is more than an educational platform. It’s an innovation hub where theory meets execution.
-              We believe the best way to learn technology is by building it.
+              FXCoder Academy is more than an educational platform. It’s an
+              innovation hub where theory meets execution. We believe the best
+              way to learn technology is by building it.
             </p>
 
             <div className="grid grid-cols-2 gap-12 pt-8">
@@ -38,13 +39,17 @@ export const About = () => {
                 <h4 className="text-5xl font-bebas text-primary">
                   <AnimatedCounter value={100} suffix="%" />
                 </h4>
-                <p className="text-[10px] uppercase tracking-widest text-muted whitespace-nowrap">Practical Learning</p>
+                <p className="text-[10px] uppercase tracking-widest text-muted break-words">
+                  Practical Learning
+                </p>
               </div>
               <div className="space-y-2">
                 <h4 className="text-5xl font-bebas text-primary">
                   <AnimatedCounter value={500} suffix="+" />
                 </h4>
-                <p className="text-[10px] uppercase tracking-widest text-muted whitespace-nowrap">Active Builders</p>
+                <p className="text-[10px] uppercase tracking-widest text-muted break-words">
+                  Active Builders
+                </p>
               </div>
             </div>
           </motion.div>

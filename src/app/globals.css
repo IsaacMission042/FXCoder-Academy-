@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #FFC107;
-  --color-secondary: #0F0F0F;
-  --color-accent: #FFC107;
+  --color-primary: #ffc107;
+  --color-secondary: #0f0f0f;
+  --color-accent: #ffc107;
   --color-background: #000000;
-  --color-muted: #A0A0A0;
-  
+  --color-muted: #a0a0a0;
+
   --spacing-nav-height: 160px;
   --spacing-hero-gap: 40px;
 }
@@ -104,7 +104,12 @@
     /* Prevent elastic bounce that can reveal white space */
     overscroll-behavior: contain;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply uppercase tracking-[0.15em] font-bold leading-[1.0];
     font-family: var(--font-bebas);
     /* Prevent text overflow on small screens */
@@ -124,10 +129,10 @@
   }
 
   /* Enhanced touch targets for mobile - Requirement 6.5 */
-  button, 
-  a[role="button"], 
-  input[type="button"], 
-  input[type="submit"], 
+  button,
+  a[role="button"],
+  input[type="button"],
+  input[type="submit"],
   [role="button"],
   .touch-target {
     min-height: 44px;
@@ -142,16 +147,16 @@
 
   /* Special handling for small touch targets on mobile */
   @media (max-width: 768px) {
-    button, 
-    a[role="button"], 
-    input[type="button"], 
-    input[type="submit"], 
+    button,
+    a[role="button"],
+    input[type="button"],
+    input[type="submit"],
     [role="button"] {
       min-height: 48px; /* Larger on mobile for easier tapping */
       min-width: 48px;
       margin: 4px; /* More spacing on mobile */
     }
-    
+
     /* Ensure interactive elements have proper spacing */
     .lux-button {
       padding: 14px 20px;
@@ -164,23 +169,23 @@
     /* Ensure no element exceeds viewport width */
     max-width: 100%;
   }
-  
+
   *:before,
   *:after {
     box-sizing: border-box;
   }
 
   /* Enhanced mobile overflow prevention */
-  img, 
-  video, 
-  canvas, 
+  img,
+  video,
+  canvas,
   svg {
     max-width: 100%;
     height: auto;
   }
 
   /* Prevent text overflow that could cause horizontal scroll */
-  pre, 
+  pre,
   code {
     white-space: pre-wrap;
     word-wrap: break-word;
@@ -199,44 +204,47 @@
   .ux-label {
     font-family: var(--font-poppins);
     text-transform: uppercase;
-    /* Fluid typography with minimum readable sizes - Requirement 6.2 */
-    font-size: clamp(0.6875rem, 2vw, 0.8125rem); /* 11px-13px — small label above headline */
-    letter-spacing: clamp(0.2em, 0.8vw, 0.3em); /* Wide tracking for label/eyebrow text */
+    font-size: clamp(0.8rem, 1.7vw, 1.05rem);
+    letter-spacing: clamp(0.24em, 0.85vw, 0.36em);
     color: var(--primary);
     display: block;
-    margin-bottom: clamp(0.5rem, 2vw, 0.875rem);
+    margin-bottom: clamp(0.8rem, 2vw, 1.1rem);
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.3;
     word-wrap: break-word;
     hyphens: none;
   }
 
   @media (min-width: 375px) {
     .ux-label {
-      font-size: clamp(0.6875rem, 2vw, 0.75rem);
-      letter-spacing: clamp(0.22em, 0.8vw, 0.32em);
-      margin-bottom: clamp(0.625rem, 2vw, 0.875rem);
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      letter-spacing: clamp(0.25em, 0.9vw, 0.38em);
+      margin-bottom: clamp(0.85rem, 2vw, 1.15rem);
     }
   }
 
   @media (min-width: 768px) {
     .ux-label {
-      font-size: clamp(0.6875rem, 1.5vw, 0.75rem);
-      letter-spacing: clamp(0.25em, 0.8vw, 0.35em);
-      margin-bottom: clamp(0.75rem, 2vw, 1rem);
+      font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+      letter-spacing: clamp(0.28em, 0.9vw, 0.4em);
+      margin-bottom: clamp(0.95rem, 2vw, 1.25rem);
     }
   }
 
   .ux-headline {
     font-family: var(--font-bebas);
     font-weight: 400; /* Bebas Neue is a display font — only 400 is available */
-    line-height: 1.0; /* Tight but not clipped — suitable for uppercase display font */
+    line-height: 1; /* Tight but not clipped — suitable for uppercase display font */
     text-transform: uppercase;
     word-spacing: 0.04em;
     word-wrap: break-word;
     hyphens: none; /* Never hyphenate brand/display headings */
     /* Fluid display sizing: legible on mobile, dramatic on desktop */
-    font-size: clamp(2.5rem, 7vw + 1rem, 6rem); /* 40px min — never tiny for a headline */
+    font-size: clamp(
+      2.5rem,
+      7vw + 1rem,
+      6rem
+    ); /* 40px min — never tiny for a headline */
     margin-bottom: clamp(1rem, 3vw, 1.5rem);
   }
 
@@ -244,7 +252,7 @@
   @media (min-width: 375px) {
     .ux-headline {
       font-size: clamp(2.75rem, 6vw + 1rem, 7rem);
-      line-height: 1.0;
+      line-height: 1;
       margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
     }
   }
@@ -278,7 +286,11 @@
     font-weight: 300;
     line-height: clamp(1.6, 3vw, 1.7);
     color: rgba(255, 255, 255, 0.65);
-    font-size: clamp(0.9375rem, 2.5vw, 1.0625rem); /* 15px-17px — never below 15px */
+    font-size: clamp(
+      0.9375rem,
+      2.5vw,
+      1.0625rem
+    ); /* 15px-17px — never below 15px */
     word-spacing: 0.03em;
     hyphens: none; /* Poppins renders cleanly — no hyphens needed */
     margin-bottom: clamp(1rem, 2vw, 1.25rem);
@@ -329,7 +341,11 @@
   margin-right: auto;
   max-width: 1440px;
   /* Enhanced mobile-optimized padding with consistent spacing - Requirement 6.3 */
-  padding-left: clamp(1rem, 4vw, 1.5rem); /* 16px-24px for better mobile spacing */
+  padding-left: clamp(
+    1rem,
+    4vw,
+    1.5rem
+  ); /* 16px-24px for better mobile spacing */
   padding-right: clamp(1rem, 4vw, 1.5rem);
   /* Critical: Prevent horizontal overflow */
   overflow-x: hidden;
@@ -400,9 +416,21 @@
   min-width: clamp(44px, 10vw, 48px);
   /* Enhanced mobile typography and spacing - Requirement 6.2 */
   padding: clamp(12px, 3vw, 14px) clamp(20px, 5vw, 24px); /* Consistent mobile padding */
-  font-size: clamp(0.75rem, 2vw, 0.875rem); /* Readable button text - Requirement 6.2 */
-  letter-spacing: clamp(0.08em, 1vw, 0.12em); /* Reduced for mobile readability */
-  line-height: clamp(1.2, 2vw, 1.4); /* Consistent line height - Requirement 6.3 */
+  font-size: clamp(
+    0.75rem,
+    2vw,
+    0.875rem
+  ); /* Readable button text - Requirement 6.2 */
+  letter-spacing: clamp(
+    0.08em,
+    1vw,
+    0.12em
+  ); /* Reduced for mobile readability */
+  line-height: clamp(
+    1.2,
+    2vw,
+    1.4
+  ); /* Consistent line height - Requirement 6.3 */
   overflow: hidden;
   /* Enhanced touch feedback */
   -webkit-tap-highlight-color: rgba(255, 193, 7, 0.2);
@@ -452,8 +480,15 @@
 }
 
 @keyframes pulse-slow {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.1); }
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
 }
 
 .animate-pulse-slow {
@@ -676,10 +711,18 @@
 }
 
 /* Critical breakpoint classes for viewport testing */
-.mobile-320 { max-width: 320px; }
-.mobile-375 { max-width: 375px; }
-.mobile-414 { max-width: 414px; }
-.mobile-768 { max-width: 768px; }
+.mobile-320 {
+  max-width: 320px;
+}
+.mobile-375 {
+  max-width: 375px;
+}
+.mobile-414 {
+  max-width: 414px;
+}
+.mobile-768 {
+  max-width: 768px;
+}
 
 /* Responsive image and media handling */
 .mobile-media {
@@ -698,29 +741,29 @@
 }
 
 /* Enhanced responsive spacing system with consistent element heights - Requirement 6.3 */
-.mobile-spacing-xs { 
-  padding: clamp(0.5rem, 1.5vw, 1rem); 
+.mobile-spacing-xs {
+  padding: clamp(0.5rem, 1.5vw, 1rem);
   /* Consistent minimum height for elements */
   min-height: clamp(2rem, 4vw, 3rem);
 }
 
-.mobile-spacing-sm { 
-  padding: clamp(1rem, 2.5vw, 1.5rem); 
+.mobile-spacing-sm {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
   min-height: clamp(3rem, 5vw, 4rem);
 }
 
-.mobile-spacing-md { 
-  padding: clamp(1.5rem, 3.5vw, 2rem); 
+.mobile-spacing-md {
+  padding: clamp(1.5rem, 3.5vw, 2rem);
   min-height: clamp(4rem, 6vw, 5rem);
 }
 
-.mobile-spacing-lg { 
-  padding: clamp(2rem, 4.5vw, 3rem); 
+.mobile-spacing-lg {
+  padding: clamp(2rem, 4.5vw, 3rem);
   min-height: clamp(5rem, 7vw, 6rem);
 }
 
-.mobile-spacing-xl { 
-  padding: clamp(3rem, 5.5vw, 4rem); 
+.mobile-spacing-xl {
+  padding: clamp(3rem, 5.5vw, 4rem);
   min-height: clamp(6rem, 8vw, 8rem);
 }
 
