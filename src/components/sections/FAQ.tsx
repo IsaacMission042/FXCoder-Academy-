@@ -31,7 +31,7 @@ export const FAQ = () => {
       <div className="container-lux max-w-4xl">
         <div className="text-center mb-16 md:mb-24 space-y-6">
           <span className="ux-label">Information Hub</span>
-          <h2 className="ux-headline text-4xl md:text-8xl">GOT QUESTIONS?</h2>
+          <h2 className="ux-headline">GOT QUESTIONS?</h2>
         </div>
 
         <div className="space-y-6">
@@ -44,7 +44,7 @@ export const FAQ = () => {
               viewport={{ once: true }}
               className="glass-card p-8 group cursor-pointer hover:border-primary/50 transition-all duration-500"
             >
-              <h3 className="text-2xl font-bold font-bebas group-hover:text-primary transition-colors flex justify-between items-center">
+              <h3 className="text-2xl font-bebas group-hover:text-primary transition-colors flex justify-between items-center">
                 {faq.question}
                 <span className="text-primary">+</span>
               </h3>

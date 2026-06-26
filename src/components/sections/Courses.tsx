@@ -45,7 +45,7 @@ export const Courses = () => {
           className="text-center mt-20 md:mt-32 space-y-8"
         >
           <div className="space-y-4">
-            <h3 className="text-3xl md:text-5xl font-bold font-bebas text-primary">
+            <h3 className="text-3xl md:text-5xl font-bebas text-primary">
               Ready to Start Learning?
             </h3>
             <p className="ux-body max-w-2xl mx-auto">

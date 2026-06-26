@@ -44,7 +44,7 @@ export const Testimonials = () => {
             className="space-y-6"
           >
             <span className="ux-label">Join the Foundation</span>
-            <h2 className="ux-headline text-4xl md:text-8xl mobile-text-wrap">
+            <h2 className="ux-headline mobile-text-wrap">
               FOUNDING<br />
               <span className="gold-gradient-text">COHORT</span>
             </h2>
@@ -85,7 +85,7 @@ export const Testimonials = () => {
                 {benefit.icon}
               </div>
               <div className="space-y-3">
-                <h4 className="text-xl font-bold font-bebas text-primary tracking-wider mobile-text-wrap">{benefit.title}</h4>
+                <h4 className="text-xl font-bebas text-primary tracking-wider mobile-text-wrap">{benefit.title}</h4>
                 <p className="text-white/70 text-sm leading-relaxed mobile-text-wrap">{benefit.description}</p>
               </div>
             </motion.div>
@@ -102,15 +102,15 @@ export const Testimonials = () => {
         >
           <div className="grid sm:grid-cols-3 gap-8 md:gap-12 mobile-grid">
             <div className="space-y-2">
-              <div className="text-5xl md:text-6xl font-bold font-bebas gold-gradient-text">500+</div>
+              <div className="text-5xl md:text-6xl font-bebas gold-gradient-text">500+</div>
               <div className="text-xs uppercase tracking-widest text-white/60 mobile-text-wrap">Community Members</div>
             </div>
             <div className="space-y-2">
-              <div className="text-5xl md:text-6xl font-bold font-bebas gold-gradient-text">5</div>
+              <div className="text-5xl md:text-6xl font-bebas gold-gradient-text">5</div>
               <div className="text-xs uppercase tracking-widest text-white/60 mobile-text-wrap">Launch Programs</div>
             </div>
             <div className="space-y-2">
-              <div className="text-5xl md:text-6xl font-bold font-bebas gold-gradient-text">67%</div>
+              <div className="text-5xl md:text-6xl font-bebas gold-gradient-text">67%</div>
               <div className="text-xs uppercase tracking-widest text-white/60 mobile-text-wrap">Founding Savings</div>
             </div>
           </div>
@@ -125,7 +125,7 @@ export const Testimonials = () => {
           className="text-center space-y-8 mobile-contained"
         >
           <div className="space-y-4">
-            <h3 className="text-3xl md:text-5xl font-bold font-bebas text-primary mobile-text-wrap">
+            <h3 className="text-3xl md:text-5xl font-bebas text-primary mobile-text-wrap">
               Ready to be a Founding Member?
             </h3>
             <p className="ux-body max-w-2xl mx-auto mobile-text-wrap">

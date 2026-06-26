@@ -41,7 +41,7 @@ export default function Home() {
           <div className="container-lux">
             <div className="text-center mb-32 space-y-6">
               <span className="ux-label">The Advantage</span>
-              <h2 className="ux-headline text-4xl md:text-8xl">WHY FXCODER?</h2>
+              <h2 className="ux-headline">WHY FXCODER?</h2>
             </div>
             
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
@@ -102,7 +102,7 @@ export default function Home() {
             <div className="space-y-12">
               <div className="space-y-6">
                 <span className="ux-label">The Network</span>
-                <h2 className="ux-headline text-4xl md:text-8xl">JOIN THE <br /><span className="gold-gradient-text">INNER CIRCLE</span></h2>
+                <h2 className="ux-headline">JOIN THE <br /><span className="gold-gradient-text">INNER CIRCLE</span></h2>
               </div>
               <p className="ux-body">
                 Connect with hundreds of like-minded creators. Share projects, get instant feedback, and participate in exclusive live workshop sessions.
@@ -129,7 +129,7 @@ export default function Home() {
             </div>
             <div className="relative aspect-square glass-card rounded-full flex items-center justify-center p-20 animate-pulse-slow">
               <div className="text-center space-y-4">
-                <span className="text-9xl font-bold font-bebas gold-gradient-text">
+                <span className="text-8xl md:text-9xl font-bebas gold-gradient-text">
                   <AnimatedCounter value={500} suffix="+" />
                 </span>
                 <p className="text-xs uppercase tracking-[0.6em] text-muted-foreground whitespace-nowrap">Active Builders</p>
@@ -148,8 +148,8 @@ export default function Home() {
               <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80')] bg-cover bg-center grayscale mix-blend-overlay opacity-30" />
            </div>
            <div className="relative z-10 space-y-12 container mx-auto px-6">
-              <h2 className="text-5xl md:text-[10rem] font-bold font-bebas leading-[0.8] text-black">READY TO <br />BUILD?</h2>
-              <p className="max-w-2xl mx-auto text-xl md:text-3xl font-bebas text-black/60 tracking-widest">
+              <h2 className="text-5xl md:text-[10rem] font-bebas leading-[0.85] text-black">READY TO <br />BUILD?</h2>
+              <p className="max-w-2xl mx-auto text-xl md:text-3xl font-poppins font-light text-black/60 tracking-widest">
                 YOUR FUTURE IN THE DIGITAL ECONOMY STARTS NOW.
               </p>
               <a href={WHATSAPP_COMMUNITY} target="_blank" rel="noopener noreferrer">

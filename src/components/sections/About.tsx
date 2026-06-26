@@ -17,10 +17,10 @@ export const About = () => {
           >
             <div className="space-y-6">
               <span className="ux-label">Who We Are</span>
-              <h2 className="ux-headline text-5xl md:text-[8rem] flex flex-col">
-                <span className="text-white">WE DON'T</span>
+              <h2 className="ux-headline flex flex-col">
+                <span className="text-white">WE DON&apos;T</span>
                 <span className="text-white">JUST TEACH.</span>
-                <span className="mt-4">
+                <span className="mt-2">
                   <span className="text-white/60">WE BUILD</span>
                   <br />
                   <span className="text-white">Creators.</span>
