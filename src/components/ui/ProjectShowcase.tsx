@@ -1,21 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Eye, ArrowUpRight } from "lucide-react";
 import { ProjectShowcase as ProjectShowcaseType } from "@/types";
-import { ProjectDetailModal } from "@/components/ui/ProjectDetailModal";
 import { ProjectActionCTA } from "@/components/ui/CTAButton";
 import { handleProjectAction } from "@/lib/ctaHandlers";
 
 interface ProjectShowcaseProps {
   project: ProjectShowcaseType;
   index: number;
+  onShowDetails: (projectId: string) => void;
 }
 
-export const ProjectShowcase = ({ project, index }: ProjectShowcaseProps) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
+export const ProjectShowcase = ({ project, index, onShowDetails }: ProjectShowcaseProps) => {
   const getBadgeColor = () => {
     switch (project.badge) {
       case 'Academy Showcase Project':
@@ -32,7 +29,7 @@ export const ProjectShowcase = ({ project, index }: ProjectShowcaseProps) => {
   };
 
   const handleViewProject = () => {
-    handleProjectAction(project.id, () => setIsModalOpen(true));
+    handleProjectAction(project.id, () => onShowDetails(project.id));
   };
 
   return (
@@ -52,6 +49,9 @@ export const ProjectShowcase = ({ project, index }: ProjectShowcaseProps) => {
             src={project.image}
             alt={project.title}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 mobile-media"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
           
@@ -132,12 +132,6 @@ export const ProjectShowcase = ({ project, index }: ProjectShowcaseProps) => {
         </div>
       </motion.div>
 
-      {/* Project Detail Modal */}
-      <ProjectDetailModal
-        project={project}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
     </>
   );
 };

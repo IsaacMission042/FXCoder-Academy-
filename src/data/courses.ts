@@ -113,7 +113,8 @@ export const courses: Course[] = [
     },
     category: 'development',
     difficulty: 'Beginner Friendly',
-    trainingType: 'Live Training'
+    trainingType: 'Live Training',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800'
   },
 
   {
@@ -219,7 +220,8 @@ export const courses: Course[] = [
     },
     category: 'design',
     difficulty: 'Beginner Friendly',
-    trainingType: 'Project-Based'
+    trainingType: 'Project-Based',
+    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&q=80&w=800'
   },
 
   {
@@ -318,7 +320,8 @@ export const courses: Course[] = [
     },
     category: 'marketing',
     difficulty: 'Beginner Friendly',
-    trainingType: 'Live Implementation'
+    trainingType: 'Live Implementation',
+    image: 'https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&q=80&w=800'
   },
 
   {
@@ -411,7 +414,8 @@ export const courses: Course[] = [
     },
     category: 'content-creation',
     difficulty: 'Beginner Friendly',
-    trainingType: 'Hands-on Workshop'
+    trainingType: 'Hands-on Workshop',
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&q=80&w=800'
   },
 
   {
@@ -510,7 +514,8 @@ export const courses: Course[] = [
     },
     category: 'trading',
     difficulty: 'All Levels',
-    trainingType: 'Daily Live Sessions'
+    trainingType: 'Daily Live Sessions',
+    image: 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&q=80&w=800'
   }
 ];
 

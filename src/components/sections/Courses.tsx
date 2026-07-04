@@ -1,10 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { CourseCard } from "@/components/ui/CourseCard";
+import { LearnMoreModal } from "@/components/ui/LearnMoreModal";
 import { courses } from "@/data/courses";
 
 export const Courses = () => {
+  const [activeCourseId, setActiveCourseId] = useState<string | null>(null);
+
+  const activeCourse = courses.find((c) => c.id === activeCourseId) ?? null;
+
   return (
     <section className="py-24 md:py-60 relative bg-black overflow-hidden">
       <div className="container-lux">
@@ -32,6 +38,7 @@ export const Courses = () => {
               key={course.id}
               course={course}
               index={index}
+              onShowInfo={(id) => setActiveCourseId(id)}
             />
           ))}
         </div>
@@ -68,6 +75,15 @@ export const Courses = () => {
           </div>
         </motion.div>
       </div>
+
+      {/* Learn More Modal — rendered at section root to avoid transform/overflow clipping */}
+      {activeCourse && (
+        <LearnMoreModal
+          course={activeCourse}
+          isOpen={activeCourseId !== null}
+          onClose={() => setActiveCourseId(null)}
+        />
+      )}
     </section>
   );
 };

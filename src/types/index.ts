@@ -13,6 +13,7 @@ export interface Course {
   category: CourseCategory;
   difficulty: CourseDifficulty;
   trainingType: TrainingType;
+  image?: string;
 }
 
 // Course Pricing Model with Launch vs Regular Pricing

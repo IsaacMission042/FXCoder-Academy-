@@ -1,14 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ProjectShowcase } from "@/components/ui/ProjectShowcase";
+import { ProjectDetailModal } from "@/components/ui/ProjectDetailModal";
 import { projectShowcases } from "@/data/projects";
 import { handleCommunityRedirect } from "@/lib/ctaHandlers";
 import { WHATSAPP_COMMUNITY } from "@/data/ctas";
 
 export const Projects = () => {
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
+
+  const activeProject = projectShowcases.find((p) => p.id === activeProjectId) ?? null;
+
   return (
     <section className="py-24 md:py-60 bg-black overflow-hidden viewport-safe">
       <div className="container-lux mobile-contained">
@@ -28,6 +34,7 @@ export const Projects = () => {
               key={project.id}
               project={project}
               index={index}
+              onShowDetails={(id) => setActiveProjectId(id)}
             />
           ))}
         </div>
@@ -57,6 +64,15 @@ export const Projects = () => {
           </Button>
         </motion.div>
       </div>
+
+      {/* Project Detail Modal — rendered at section root to avoid transform/overflow clipping */}
+      {activeProject && (
+        <ProjectDetailModal
+          project={activeProject}
+          isOpen={activeProjectId !== null}
+          onClose={() => setActiveProjectId(null)}
+        />
+      )}
     </section>
   );
 };

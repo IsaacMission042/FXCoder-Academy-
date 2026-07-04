@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { Check, ArrowUpRight, Clock, Users, Target } from "lucide-react";
 import { Course } from "@/types";
 import { Button } from "@/components/ui/Button";
-import { LearnMoreModal } from "@/components/ui/LearnMoreModal";
 import { InformationalCTA, CommunityoCTA } from "@/components/ui/CTAButton";
 import {
   formatPrice,
@@ -23,10 +22,10 @@ import { WHATSAPP_COMMUNITY } from "@/data/ctas";
 interface CourseCardProps {
   course: Course;
   index: number;
+  onShowInfo: (courseId: string) => void;
 }
 
-export const CourseCard = ({ course, index }: CourseCardProps) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+export const CourseCard = ({ course, index, onShowInfo }: CourseCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const pricing = formatPrice(course.pricing);
@@ -60,7 +59,7 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
   };
 
   const handleLearnMore = () => {
-    handleInformationalCTA(course.id, () => setIsModalOpen(true));
+    handleInformationalCTA(course.id, () => onShowInfo(course.id));
   };
 
   return (
@@ -72,7 +71,7 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
         viewport={{ once: true, margin: "-50px" }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        className="glass-card rounded-[2rem] p-4 sm:p-6 md:p-12 border border-white/5 relative overflow-hidden group flex flex-col lg:flex-row gap-6 lg:gap-16 items-stretch mobile-contained viewport-safe mobile-strict-container"
+        className="glass-card rounded-[2rem] p-4 sm:p-6 md:p-12 border border-white/5 relative overflow-hidden group flex flex-col lg:flex-row gap-6 lg:gap-16 items-stretch mobile-contained viewport-safe"
       >
         {/* Content Column */}
         <div
@@ -251,8 +250,19 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
 
           {/* Course Preview */}
           <div className="relative w-full glass-card overflow-hidden rounded-[1.5rem] md:rounded-[2rem] aspect-[16/10] transform transition-all duration-1000 group-hover:scale-[1.02] group-hover:rotate-1 flex items-center justify-center bg-gradient-to-br from-black to-gray-900 mobile-media">
+            {course.image && (
+              <img
+                src={course.image}
+                alt={course.title}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            )}
+
             {/* Course Icon Large */}
-            <div className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl opacity-20 group-hover:opacity-40 transition-all duration-1000 group-hover:scale-110">
+            <div className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl opacity-20 group-hover:opacity-40 transition-all duration-1000 group-hover:scale-110 z-10 pointer-events-none">
               {getCourseIcon()}
             </div>
 
@@ -282,13 +292,6 @@ export const CourseCard = ({ course, index }: CourseCardProps) => {
           <div className="absolute -top-4 md:-top-6 -right-4 md:-right-6 w-24 h-24 md:w-32 md:h-32 border border-primary/10 rounded-full animate-pulse-slow hidden lg:block pointer-events-none" />
         </div>
       </motion.div>
-
-      {/* Learn More Modal */}
-      <LearnMoreModal
-        course={course}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
     </>
   );
 };
