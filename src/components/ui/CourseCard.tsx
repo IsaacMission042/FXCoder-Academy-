@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, ArrowUpRight, Clock, Users, Target } from "lucide-react";
+import { Check, ArrowUpRight, ArrowRight, Clock, Users, Target, Code2, Palette, TrendingUp, DollarSign, Video, Zap } from "lucide-react";
 import { Course } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { InformationalCTA, CommunityoCTA } from "@/components/ui/CTAButton";
@@ -34,20 +34,23 @@ export const CourseCard = ({ course, index, onShowInfo }: CourseCardProps) => {
   const isEven = index % 2 === 0;
 
   // Get course icon based on category
-  const getCourseIcon = () => {
+  const getCourseIcon = (size: "sm" | "lg" = "sm") => {
+    const cls = size === "lg"
+      ? "w-16 h-16 text-primary/30 group-hover:text-primary/50 transition-colors duration-700"
+      : "w-8 h-8 text-primary";
     switch (course.category) {
       case "development":
-        return "💻";
+        return <Code2 className={cls} />;
       case "design":
-        return "🎨";
+        return <Palette className={cls} />;
       case "marketing":
-        return "📈";
+        return <TrendingUp className={cls} />;
       case "trading":
-        return "💰";
+        return <DollarSign className={cls} />;
       case "content-creation":
-        return "🎬";
+        return <Video className={cls} />;
       default:
-        return "⚡";
+        return <Zap className={cls} />;
     }
   };
 
@@ -103,7 +106,9 @@ export const CourseCard = ({ course, index, onShowInfo }: CourseCardProps) => {
 
             {/* Course Title and Icon */}
             <div className="flex items-center gap-3 md:gap-4 mt-2">
-              <div className="text-3xl md:text-4xl">{getCourseIcon()}</div>
+              <div className="p-2.5 bg-primary/10 rounded-xl border border-primary/20 flex items-center justify-center shrink-0">
+                {getCourseIcon("sm")}
+              </div>
               <h3 className="ux-headline text-xl sm:text-2xl md:text-4xl lg:text-5xl text-white leading-tight mobile-text-wrap">
                 {course.title}
               </h3>
@@ -262,8 +267,8 @@ export const CourseCard = ({ course, index, onShowInfo }: CourseCardProps) => {
             )}
 
             {/* Course Icon Large */}
-            <div className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl opacity-20 group-hover:opacity-40 transition-all duration-1000 group-hover:scale-110 z-10 pointer-events-none">
-              {getCourseIcon()}
+            <div className="flex items-center justify-center opacity-20 group-hover:opacity-40 transition-all duration-1000 group-hover:scale-110 z-10 pointer-events-none">
+              {getCourseIcon("lg")}
             </div>
 
             {/* Overlay Content */}
@@ -280,10 +285,8 @@ export const CourseCard = ({ course, index, onShowInfo }: CourseCardProps) => {
                   Projects
                 </p>
               </div>
-              <div className="w-8 h-8 md:w-10 md:h-10 border border-white/20 rounded-full flex items-center justify-center backdrop-blur-xl group-hover:border-primary transition-colors shrink-0 mobile-interaction-zone">
-                <span className="text-white group-hover:text-primary transition-colors text-sm">
-                  →
-                </span>
+              <div className="w-8 h-8 md:w-10 md:h-10 border border-white/20 rounded-full flex items-center justify-center backdrop-blur-xl group-hover:border-primary group-hover:bg-primary/10 transition-all duration-300 shrink-0">
+                <ArrowRight className="w-4 h-4 text-white group-hover:text-primary transition-colors duration-300" />
               </div>
             </div>
           </div>

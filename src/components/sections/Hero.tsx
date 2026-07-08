@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { handleCommunityRedirect } from "@/lib/ctaHandlers";
 import { WHATSAPP_COMMUNITY } from "@/data/ctas";
@@ -86,21 +87,23 @@ export const Hero = () => {
           >
             <Button 
               size="xl" 
-              className="lux-button w-full sm:w-auto mobile-interaction-zone"
+              className="lux-button w-full sm:w-auto gap-3"
               onClick={() => handleCommunityRedirect(WHATSAPP_COMMUNITY, 'fxcoderacademy@gmail.com', {
                 ctaId: 'hero-get-started',
                 component: 'HeroSection'
               })}
             >
               Get Started
+              <ArrowUpRight className="w-5 h-5" />
             </Button>
             <Button 
               variant="outline" 
               size="xl" 
-              className="border-white/20 hover:border-primary w-full sm:w-auto mobile-interaction-zone"
+              className="w-full sm:w-auto gap-3"
               onClick={handleExplorePrograms}
             >
               Explore Programs
+              <ChevronDown className="w-5 h-5" />
             </Button>
           </motion.div>
         </motion.div>
@@ -111,10 +114,16 @@ export const Hero = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 3, duration: 2 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
+        onClick={handleExplorePrograms}
       >
-        <span className="text-[10px] uppercase tracking-[0.8em] text-muted-foreground animate-pulse">Explore</span>
-        <div className="w-px h-16 bg-gradient-to-b from-primary/50 to-transparent" />
+        <span className="text-[10px] uppercase tracking-[0.8em] text-muted-foreground">Scroll</span>
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ChevronDown className="w-5 h-5 text-primary/60" />
+        </motion.div>
       </motion.div>
     </section>
   );

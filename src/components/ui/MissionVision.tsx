@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Users, Briefcase, MessageSquare, TrendingUp } from "lucide-react";
 import { FounderProfile } from "@/types";
 
 interface MissionVisionProps {
@@ -99,22 +100,22 @@ export const MissionVision = ({ founder, className = "" }: MissionVisionProps) =
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
             {[
               {
-                icon: "🤝",
+                icon: <Users className="w-7 h-7 text-primary" />,
                 title: "Peer Support",
                 description: "Learn alongside like-minded creators in our active WhatsApp community"
               },
               {
-                icon: "🚀",
+                icon: <Briefcase className="w-7 h-7 text-primary" />,
                 title: "Real Projects",
                 description: "Build actual portfolio pieces that employers and clients value"
               },
               {
-                icon: "💬",
+                icon: <MessageSquare className="w-7 h-7 text-primary" />,
                 title: "Instant Feedback",
                 description: "Get immediate help and guidance from instructors and peers"
               },
               {
-                icon: "🌟",
+                icon: <TrendingUp className="w-7 h-7 text-primary" />,
                 title: "Career Growth",
                 description: "Access opportunities for freelancing, remote work, and entrepreneurship"
               }
@@ -125,9 +126,11 @@ export const MissionVision = ({ founder, className = "" }: MissionVisionProps) =
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="text-center space-y-4 p-6 glass-card"
+                className="text-center space-y-4 p-6 glass-card group hover:border-primary/30 transition-all duration-500"
               >
-                <div className="text-4xl mb-4">{item.icon}</div>
+                <div className="w-14 h-14 mx-auto bg-primary/10 rounded-2xl border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-500">
+                  {item.icon}
+                </div>
                 <h4 className="text-white font-bebas tracking-[0.2em] text-lg">{item.title}</h4>
                 <p className="text-white/60 text-sm leading-relaxed">{item.description}</p>
               </motion.div>

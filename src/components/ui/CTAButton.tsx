@@ -13,18 +13,18 @@ interface CTAButtonProps extends Omit<HTMLMotionProps<"button">, 'onClick'> {
   children?: React.ReactNode;
 }
 
-export const CTAButton = ({ 
-  cta, 
-  onClick, 
-  className, 
-  children, 
-  ...props 
+export const CTAButton = ({
+  cta,
+  onClick,
+  className,
+  children,
+  ...props
 }: CTAButtonProps) => {
-  
+
   // Get visual styling based on CTA type
   const getTypeStyles = (type: CTAType, variant: string) => {
     const baseStyles = "font-bold uppercase tracking-widest transition-all duration-300 relative overflow-hidden group";
-    
+
     switch (type) {
       case 'community-cta':
         // Community CTAs have prominent, action-oriented styling with external link indication
@@ -36,7 +36,7 @@ export const CTAButton = ({
           default:
             return `${baseStyles} bg-primary text-black hover:bg-white border-2 border-primary hover:border-white shadow-lg hover:shadow-primary/20`;
         }
-        
+
       case 'informational-cta':
         // Informational CTAs have subtle, curiosity-driven styling with modal indication
         switch (variant) {
@@ -47,7 +47,7 @@ export const CTAButton = ({
           default:
             return `${baseStyles} border-2 border-primary/30 text-primary hover:bg-primary/10 hover:border-primary/60 backdrop-blur-sm`;
         }
-        
+
       case 'project-action':
         // Project actions have minimal, exploratory styling with local action indication
         switch (variant) {
@@ -58,7 +58,7 @@ export const CTAButton = ({
           default:
             return `${baseStyles} bg-transparent text-white/60 hover:bg-white/5 hover:text-white/80`;
         }
-        
+
       default:
         return baseStyles;
     }
@@ -83,7 +83,7 @@ export const CTAButton = ({
   // Get appropriate icon based on CTA type and action
   const getIcon = () => {
     const iconClass = "w-4 h-4 transition-transform duration-300 group-hover:scale-110";
-    
+
     switch (cta.type) {
       case 'community-cta':
         return <ArrowUpRight className={cn(iconClass, "group-hover:rotate-45")} />;
@@ -107,7 +107,7 @@ export const CTAButton = ({
         };
       case 'open-modal':
         return {
-          text: "Learn More", 
+          text: "Learn More",
           description: "Opens detailed information",
           ariaLabel: `${cta.text} - Opens detailed information modal`
         };
@@ -120,7 +120,7 @@ export const CTAButton = ({
       case 'expand-content':
         return {
           text: "See More",
-          description: "Expands content section", 
+          description: "Expands content section",
           ariaLabel: `${cta.text} - Expands content section`
         };
       default:
@@ -153,12 +153,12 @@ export const CTAButton = ({
       {cta.type === 'community-cta' && (
         <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/20 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
       )}
-      
+
       {/* Subtle pulse for informational CTAs */}
       {cta.type === 'informational-cta' && (
         <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       )}
-      
+
       {/* Content */}
       <div className="relative z-10 flex items-center justify-center gap-2">
         {children || (
@@ -169,13 +169,8 @@ export const CTAButton = ({
             {cta.type !== 'informational-cta' && getIcon()}
           </>
         )}
-        
-        {/* Action indicator for external links */}
-        {cta.type === 'community-cta' && (
-          <span className="text-xs opacity-60 ml-1">↗</span>
-        )}
       </div>
-      
+
       {/* Screen reader info */}
       <span className="sr-only">{actionInfo.description}</span>
     </motion.button>
@@ -183,9 +178,9 @@ export const CTAButton = ({
 };
 
 // Specialized CTA component variations for common use cases
-export const CommunityoCTA = ({ 
-  text = "Join Community", 
-  size = "lg", 
+export const CommunityoCTA = ({
+  text = "Join Community",
+  size = "lg",
   variant = "primary",
   onRedirect,
   destination,
@@ -193,7 +188,7 @@ export const CommunityoCTA = ({
   className,
   ctaId,
   component,
-  ...props 
+  ...props
 }: {
   text?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -228,26 +223,25 @@ export const CommunityoCTA = ({
   };
 
   return (
-    <CTAButton 
-      cta={cta} 
+    <CTAButton
+      cta={cta}
       onClick={handleClick}
       className={cn("flex items-center gap-2", className)}
       {...props}
     >
       <span>{text}</span>
       <MessageCircle className="w-4 h-4" />
-      <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
     </CTAButton>
   );
 };
 
-export const InformationalCTA = ({ 
-  text = "Learn More", 
-  size = "lg", 
+export const InformationalCTA = ({
+  text = "Learn More",
+  size = "lg",
   variant = "outline",
   onShowInfo,
   className,
-  ...props 
+  ...props
 }: {
   text?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -265,8 +259,8 @@ export const InformationalCTA = ({
   };
 
   return (
-    <CTAButton 
-      cta={cta} 
+    <CTAButton
+      cta={cta}
       onClick={onShowInfo}
       className={cn("flex items-center gap-2", className)}
       {...props}
@@ -277,13 +271,13 @@ export const InformationalCTA = ({
   );
 };
 
-export const ProjectActionCTA = ({ 
-  text = "View Project", 
-  size = "sm", 
+export const ProjectActionCTA = ({
+  text = "View Project",
+  size = "sm",
   variant = "ghost",
   onShowDetails,
   className,
-  ...props 
+  ...props
 }: {
   text?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -301,8 +295,8 @@ export const ProjectActionCTA = ({
   };
 
   return (
-    <CTAButton 
-      cta={cta} 
+    <CTAButton
+      cta={cta}
       onClick={onShowDetails}
       className={cn("flex items-center gap-2", className)}
       {...props}

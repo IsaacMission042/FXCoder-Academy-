@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { CourseCard } from "@/components/ui/CourseCard";
 import { LearnMoreModal } from "@/components/ui/LearnMoreModal";
+import { Button } from "@/components/ui/Button";
 import { courses } from "@/data/courses";
 
 export const Courses = () => {
@@ -67,10 +69,10 @@ export const Courses = () => {
               rel="noopener noreferrer"
               className="inline-block"
             >
-              <button className="lux-button px-12 py-6 text-xl flex items-center gap-3">
+              <Button size="xl" className="lux-button gap-3">
                 Join FXCoder Community
-                <span className="text-2xl">→</span>
-              </button>
+                <ArrowUpRight className="w-5 h-5" />
+              </Button>
             </a>
           </div>
         </motion.div>

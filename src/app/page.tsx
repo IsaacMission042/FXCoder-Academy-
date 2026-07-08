@@ -11,7 +11,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { FAQ } from "@/components/sections/FAQ";
 import { Button } from "@/components/ui/Button";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Zap, Building2, Users, Target, Briefcase, BarChart } from "lucide-react";
 
 const WHATSAPP_COMMUNITY = "https://chat.whatsapp.com/IoMfQNMdCB2IpDCETuGtVA";
 
@@ -52,32 +52,32 @@ export default function Home() {
                 {
                   title: "Practical Learning",
                   desc: "No fluff. No filler. Just high-impact, project-based training.",
-                  icon: "⚡",
+                  icon: <Zap className="w-7 h-7 text-primary" />,
                 },
                 {
                   title: "Real Projects",
                   desc: "Build platforms that rival Silicon Valley giants.",
-                  icon: "🏗️",
+                  icon: <Building2 className="w-7 h-7 text-primary" />,
                 },
                 {
                   title: "Community Support",
                   desc: "The power of 500+ builders at your fingertips.",
-                  icon: "🤝",
+                  icon: <Users className="w-7 h-7 text-primary" />,
                 },
                 {
                   title: "Expert Mentorship",
                   desc: "Direct access to veterans who have built real careers.",
-                  icon: "🎯",
+                  icon: <Target className="w-7 h-7 text-primary" />,
                 },
                 {
                   title: "Industry Relevant",
                   desc: "Skills the market is actually paying for today.",
-                  icon: "💼",
+                  icon: <Briefcase className="w-7 h-7 text-primary" />,
                 },
                 {
                   title: "Growth Engine",
                   desc: "We don't just teach skills; we build careers.",
-                  icon: "📈",
+                  icon: <BarChart className="w-7 h-7 text-primary" />,
                 },
               ].map((item, i) => (
                 <motion.div
@@ -86,12 +86,9 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: i * 0.1 }}
                   viewport={{ once: true }}
-                  className="glass-card p-12 space-y-8 group relative overflow-hidden"
+                  className="glass-card p-12 space-y-8 group relative overflow-hidden hover:border-primary/30 transition-all duration-500"
                 >
-                  <div className="absolute top-0 right-0 p-8 text-4xl opacity-10 group-hover:opacity-30 transition-all duration-500 scale-150 group-hover:scale-[2] rotate-12">
-                    {item.icon}
-                  </div>
-                  <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-2xl group-hover:bg-primary/20 transition-all">
+                  <div className="w-14 h-14 bg-primary/10 rounded-2xl border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-500">
                     {item.icon}
                   </div>
                   <div className="space-y-4">
@@ -213,9 +210,10 @@ export default function Home() {
             >
               <Button
                 size="xl"
-                className="lux-button bg-black text-white hover:bg-black/90 px-10 md:px-20"
+                className="bg-black text-white hover:bg-black/90 gap-3 hover:shadow-[0_0_40px_rgba(0,0,0,0.5)]"
               >
                 JOIN FXCODER ACADEMY
+                <ArrowUpRight className="w-6 h-6" />
               </Button>
             </a>
           </div>
